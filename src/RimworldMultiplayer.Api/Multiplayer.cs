@@ -194,6 +194,20 @@ namespace RimworldMultiplayer.Api
         /// gameplay state. Returns "status|reason", or null without it. </summary>
         public static string? RegisterLocalField(Type owner, string field) => Call("RegisterLocalField", owner, field) as string;
 
+        /// <summary> Declares a static field of your type that belongs to each player: every game keeps its
+        /// own value, the host's is never copied over it, and a player's change to it is not sent to the host
+        /// (a selected pawn, a viewed map, a cached lookup). Not for gameplay state. A field you declared
+        /// shared with <see cref="RegisterSharedStatic"/> is refused. Check
+        /// <c>Supports("RegisterLocalStaticField")</c>. Returns "status|reason"; null without multiplayer.
+        /// </summary>
+        public static string? RegisterLocalStaticField(Type owner, string field)
+        {
+            if (owner == null) throw new ArgumentNullException(nameof(owner));
+            if (!Available) return null;
+            if (!Has(6) || !Supports(nameof(RegisterLocalStaticField))) return "refused|Local static fields need a host with RegisterLocalStaticField";
+            return Call(nameof(RegisterLocalStaticField), owner, field) as string;
+        }
+
         /// <summary> Declares your game, world or map component as each player's own presentation (a camera
         /// follower, a view helper): its tick runs on every player's game and its buttons on the pressing
         /// player's game. Gameplay calls inside it still stop on players' games; a tick that fails or keeps
