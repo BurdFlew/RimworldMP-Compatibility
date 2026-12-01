@@ -113,12 +113,17 @@ Players and control, for mods where each player does something of their own. See
 - `PlayerKey(slot)`: a per-world key to save things per player by. It stays the same across reconnects and reloads of that world. The host knows everyone's, a player only their own.
 - `RegisterControlVeto((player, thing) => reason or null)`: things a player may not control (a pawn someone else plays). The host refuses that player's commands. Every game disables that player's buttons and right-click orders with your reason. Your own mod's buttons and actions are not stopped by your own veto. `ControlRefusal` / `CanControl` ask the same question.
 - `UseRefusal(player, thing)`: on the host, why that player's pawn may not use a thing the way it is normally used (take an item, pass a door, use a building or shelf), or "" when it may. In separate colonies this is the colony ownership rule, ally permissions included. Ask it before your mod acts on things for a player: actions only check the things they name as arguments. In a multiplayer game whose Rimworld Multiplayer is too old to answer, `UseRefusal` and `ControlRefusal` return a refusal (and `CanControl` false), never "allowed"; without multiplayer they return "".
+- `RegisterActionVeto((player, kind, label, things) => reason or null)` lets a mod check a whole action on the host. Use it for shared-colony roles that can restrict a speed change or production order. Return a reason to refuse the action. Return null to allow it. The veto does not block actions from its own mod.
+- `RegisterWindowRule(windowType, rule)` routes a window by type, including subclasses. Use `"local"` for an editor or preview that stays on the game that opened it, `"player"` when a host action opens a window for the initiating player, or `"host"` for a host-only window.
+- `RegisterWindowState(windowType, describe, apply)` sends up to 16 KB of extra window state from the host. Use it when a window routed to the initiating player needs data that its fields do not already carry. `describe` runs on the host and `apply` fills the player's copy.
 - `RegisterGizmoSubject(() => thing or null)`: the thing your own button grid stands for while you draw it (null otherwise). A player's press in it is sent for that thing.
 - `RegisterInputChannel(channel, (player, text) => ...)` and `SendInput(channel, text)`: a small latest-value stream from players to the host, such as movement or aim. It is capped at 512 characters and 40 a second per player. Check everything you receive.
 - `RegisterPlayerHandler(channel, text => ...)`, `SendToPlayer(slot, channel, text)`, `SendToAll(channel, text)`: messages from the host to one game or all, up to 16384 characters.
 - `AsPlayer(slot, () => ...)`: RimWorld messages shown while your code runs on the host appear on that player's screen only.
 - `RegisterPersonalSettings(settingsType, fields...)`: settings that stay each player's own, such as zoom or layout. Players aren't asked to match the host's values for them.
 - `RegisterCompatibilityFor(ownerType, packageId)`: your mod brings its own multiplayer support for another mod, and Rimworld Multiplayer's built-in handling of that mod stands aside.
+
+Check `Supports(nameof(Multiplayer.RegisterWindowRule))` before registering a window rule. Check the equivalent member for action vetoes or window state, and handle the returned registration status. For a window that changes the shared game, send its choices through a host action.
 
 Policies: `HostOnly`, `DebugOnly`, `RequireSelection` (cancelled when nothing is selected), `CancelNullArguments`.
 
@@ -221,7 +226,7 @@ and a pack for AbilityFramework. Packs use
 
 A compatibility pack declares, as data, everything the library declares without code of yours: `SyncMethod`, `LocalMethod`, `HostOnlyMethod`, `LocalField`, `SyncField`, `HostField`, `OwnerField`, `RoutedVerb`, `LocalComponent`, `LocalCache` (with rebuild and cell methods), `ApplyCallbacks`, `SharedStatic`, `SharedStaticData`, `PersonalSettings` and the saved-record declarations. Where the library takes a callback, a pack names the target type's own method. Retiring or changing a pack withdraws what it declared on every game; saved shared-static values stay in the save for a later matching declaration.
 
-Declarations that run code you write need a compatibility mod with this library, installed on every game: `RegisterAction`/`RequestAction`, `RegisterArgumentType`, `RegisterOwnerResolver`, `RegisterControlVeto`, `RegisterGizmoSubject`, `RegisterInputChannel`, `RegisterPlayerHandler` and `RegisterCompatibilityFor`. Packs have their own actions, events and queries for host-side logic.
+Declarations that run code you write need a compatibility mod with this library, installed on every game: `RegisterAction`/`RequestAction`, `RegisterArgumentType`, `RegisterOwnerResolver`, `RegisterControlVeto`, `RegisterActionVeto`, `RegisterWindowRule`, `RegisterWindowState`, `RegisterGizmoSubject`, `RegisterInputChannel`, `RegisterPlayerHandler` and `RegisterCompatibilityFor`. Packs have their own actions, events and queries for host-side logic.
 
 ### Checking your work
 

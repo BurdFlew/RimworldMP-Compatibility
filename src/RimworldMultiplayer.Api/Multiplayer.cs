@@ -55,7 +55,7 @@ namespace RimworldMultiplayer.Api
     public static class Multiplayer
     {
         /// <summary>The API version this library was built for.</summary>
-        public const int ApiVersion = 6;
+        public const int ApiVersion = 7;
 
         /// <summary>Whether the loaded host API actually has a public member.</summary>
         public static bool Supports(string member) => !string.IsNullOrEmpty(member) && member.Length <= 128 && Api is Type type &&
@@ -416,6 +416,53 @@ namespace RimworldMultiplayer.Api
         {
             if (veto == null) throw new ArgumentNullException(nameof(veto));
             return Has(5) ? Call("RegisterControlVeto", veto) as string : null;
+        }
+
+        /// <summary>
+        /// Host only. A veto on whole player actions: gets (player slot, action kind, label, things) and returns
+        /// why not, or null. The kind is the command's name ("speed", "production", "pawn-management", ...), a
+        /// native action's kind ("mod-call", "gizmo-option", "window-choice", ...), or "game-call" for each call
+        /// a mod's code made on a player's game; the label is the native label, the operation, or the called
+        /// method ("Namespace.Type.Method"); things are the pawns and things the action names. The host refuses
+        /// the command with your reason. Your own mod's actions are not stopped by your own veto. Check <c>Supports("RegisterActionVeto")</c>. Returns "status|reason"; null without Rimworld Multiplayer.
+        /// </summary>
+        public static string? RegisterActionVeto(Func<int, string, string, object[], string?> veto)
+        {
+            if (veto == null) throw new ArgumentNullException(nameof(veto));
+            if (!Available) return null;
+            if (!Has(7) || !Supports(nameof(RegisterActionVeto))) return "refused|Action vetoes need a host with RegisterActionVeto";
+            return Call(nameof(RegisterActionVeto), veto) as string;
+        }
+
+        /// <summary>
+        /// How one of your mod's window types behaves in multiplayer. rule: "local" (opens on the game that opened
+        /// it and never goes to the host, and what it changes is not sent: a preview, an editor, a filter),
+        /// "player" (opened on the host for a player's action, it opens on that player's game), or "host" (stays
+        /// on the host's screen; a player's game does not open it). Applies to subclasses too. Check
+        /// <c>Supports("RegisterWindowRule")</c>. Returns "status|reason"; null without Rimworld Multiplayer.
+        /// </summary>
+        public static string? RegisterWindowRule(Type window, string rule)
+        {
+            if (window == null) throw new ArgumentNullException(nameof(window));
+            if (rule == null) throw new ArgumentNullException(nameof(rule));
+            if (!Available) return null;
+            if (!Has(7) || !Supports(nameof(RegisterWindowRule))) return "refused|Window rules need a host with RegisterWindowRule";
+            return Call(nameof(RegisterWindowRule), window, rule) as string;
+        }
+
+        /// <summary>
+        /// Extra state a player's copy of your mod window needs that its fields do not carry: describe runs on the
+        /// host and returns text up to 16 KB; apply runs on the player's copy after it opens. Check
+        /// <c>Supports("RegisterWindowState")</c>. Returns "status|reason"; null without Rimworld Multiplayer.
+        /// </summary>
+        public static string? RegisterWindowState(Type window, Func<object, string> describe, Action<object, string> apply)
+        {
+            if (window == null) throw new ArgumentNullException(nameof(window));
+            if (describe == null) throw new ArgumentNullException(nameof(describe));
+            if (apply == null) throw new ArgumentNullException(nameof(apply));
+            if (!Available) return null;
+            if (!Has(7) || !Supports(nameof(RegisterWindowState))) return "refused|Window state needs a host with RegisterWindowState";
+            return Call(nameof(RegisterWindowState), window, describe, apply) as string;
         }
 
         /// <summary> Names the thing your own button grid stands for while you draw it, whatever is selected
