@@ -17,6 +17,13 @@ License: MIT (see LICENSE).
 | `src/RimworldMultiplayer.Api` | The library. Reference it and ship its DLL with your mod.  (If you are a mod creator, this will allow your mod to hook into RimWorld Multiplayer) |
 | `examples/ExampleCompat` | The smallest working mod: one button that syncs. |
 | `mods/` | Compatibility add-ons for other mods. |
+| `packs/LayerViews` | Keeps the As Above, So Below II stair view and selected level on the game of the player using it. |
+
+For the layer-view pack, copy `packs/LayerViews` to the host's
+`RimworldMultiplayerPacks` folder inside RimWorld's save-data directory. Every
+player runs As Above, So Below II and Rimworld Multiplayer. The host loads the
+pack and sends its declarations to the other games.
+
 
 ## How it works
 
