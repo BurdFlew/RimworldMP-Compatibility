@@ -1,0 +1,10 @@
+{
+  "id": "rimworldmultiplayer.layerviews",
+  "name": "Local layer views",
+  "version": "1",
+  "apiVersion": 1,
+  "targets": [
+    "astryl.asabovesobelow2"
+  ],
+  "capabilities": []
+}
