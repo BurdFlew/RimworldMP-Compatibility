@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Vanilla Apparel Expanded - Multiplayer</name>
+  <author>Rimworld Multiplayer contributors</author>
+  <packageId>rimworldmultiplayer.doctorscrubs</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>Rimworld.Multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3825809806</steamWorkshopUrl></li>
+    <li><packageId>vanillaexpanded.vappe</packageId><displayName>Vanilla Apparel Expanded</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=1814987817</steamWorkshopUrl></li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>vanillaexpanded.vappe</li><li>brrainz.harmony</li><li>rimworld.multiplayer</li></loadAfter>
+  <description>Multiplayer compatibility add-on for Vanilla Apparel Expanded. Host and guest can wear the original doctor scrubs and see their texture and surgery bonus on every game. Both returning guests see the same clothing after reopening a save.</description>
+</ModMetaData>

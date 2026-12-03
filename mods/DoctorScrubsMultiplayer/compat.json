@@ -1,0 +1,8 @@
+{
+ "mod": "Vanilla Apparel Expanded",
+ "workshop": "1814987817",
+ "status": "partial",
+ "covers": "Host and guest can wear the original doctor scrubs and see their texture and surgery bonus on every game. Both returning guests see the same clothing after reopening a save.",
+ "missing": "Other apparel and surgery outcomes were outside this check. Needs a multiplayer build with LocalScope support.",
+ "packageId": "rimworldmultiplayer.doctorscrubs"
+}
