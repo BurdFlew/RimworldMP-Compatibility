@@ -4,6 +4,8 @@ Make your mod, or someone else's, work in [Rimworld Multiplayer](https://steamco
 library mods use to talk to Rimworld Multiplayer, an example and a growing set of
 compatibility add-ons for popular mods.
 
+**[Mod compatibility list](COMPATIBILITY.md)**
+
 Mod creators that want to build multiplayer compatiblity natively into their mod should use this library
 Building separate compatibility should also use this library to make compatibility patches for a mod. Either give your players your compatibility mod, or upload it yourself to Steam Workshop and have them subscribe to it.
 Please submit your compatibility patches to this github, where it will be reviewed and if accepted become apart of the main mods compatibility list.
