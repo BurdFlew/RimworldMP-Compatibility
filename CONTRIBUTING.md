@@ -32,6 +32,15 @@ so it says what you actually tested.
 
 5. Build and test it with a host and at least one player.
 
+## Verify a gameplay change
+
+1. Write down the RimWorld revision, Multiplayer version, enabled DLC, and exact Workshop package you ran. Name the specific button, order, or game event you are checking.
+2. Start with a host, a joined player, and an observer when you check a local screen or an ownership rule. Use the original game control from the host and the joined player's game. Check who sees the window and what changes for every seat.
+3. Save at the point the workflow needs most, such as a paid but unfinished job. Reload the save, have the original guests return, and replay the action or let the same job finish. Try an old save and a first-time late guest when the change touches saved jobs, joining, or recovery.
+4. Include the expected and observed result for each seat. Show screenshots when the feature changes what players see. Write the verified scope and the cases still open in `compat.json`.
+
+The [Vanilla Hair example](mods/VanillaHairMultiplayer) uses a private native window and a validated host action. The [Vanilla Fishing example](mods/VanillaFishingMultiplayer) uses `ProductionScope` to assign new catches to their producer's colony.
+
 ## Sharing your add-on
 
 You don't need to send anything here to use or share your add-on. After building, the add-on folder
@@ -75,7 +84,7 @@ Only the host simulates the world. Every player's game shows a copy of the host'
 
 #### 1. Your own mod: the API library
 
-Add `RimworldMultiplayer.Api.dll` (from `src/RimworldMultiplayer.Api`, netstandard2.0, no other dependencies) to your mod's `Assemblies` folder and reference it. Without Rimworld Multiplayer every call does nothing, so the same build works in single player. Call it from your mod's constructor or a `[StaticConstructorOnStartup]` class:
+Reference the SDK under `src/RimworldMultiplayer.Api` and ship its built `RimworldMultiplayer.Api.v8.dll` in your mod's `Assemblies` folder. The SDK still uses the `RimworldMultiplayer.Api` namespace. Call it from your mod's constructor or a `[StaticConstructorOnStartup]` class:
 
 ```csharp
 using RimworldMultiplayer.Api;
@@ -97,6 +106,7 @@ What it offers:
 
 - `RegisterSyncMethod(method, policy)`: a method your UI calls that changes the world (static or instance, returning void). On a player's game the call is sent to the host instead of run. Arguments must be things Rimworld Multiplayer can name on both games: things, pawns, maps, defs, numbers, strings, enums and lists of these. Returns `status|reason`.
 - `RegisterAction(method, name, version, policy)` and `RequestAction(id, version, args, callback)`: an explicit host action you call yourself, with a result callback.
+- `ProductionScope(producer)`: wrap synchronous `ThingMaker.MakeThing` and placement in a `using` scope. The producer's colony owns the new items. Existing items keep their ownership when they move. Check `Supports("ProductionScope")` before using it.
 - `RegisterSharedStatic` / `RegisterSharedStaticData`: static fields (plain values, or collections and records of plain data) whose host value every player receives.
 - `RegisterLocalMethod(method)`: a method that runs on each player's own game because it only changes that player's screen or own state (a viewed level, the camera, a filter). A button or menu option that calls it, and otherwise only reads, draws, selects or moves the camera, runs on the player's game instead of being sent to the host.
 - `RegisterLocalField(type, field)`: an instance field that belongs to each player (a viewed level, a chosen tab). Every game keeps its own value; the host's is never copied over it. Not for gameplay state.

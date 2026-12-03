@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>VanillaHairMultiplayer</AssemblyName>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

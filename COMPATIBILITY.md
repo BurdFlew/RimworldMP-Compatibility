@@ -1,18 +1,18 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,642 mods. Updated December 3, 2026.
+2,647 mods. Updated December 3, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
-| [Works in testing](#works-in-testing) | 79 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 17 | Some features work and others have known issues or still need testing. |
+| [Works in testing](#works-in-testing) | 82 | The tested multiplayer features worked. |
+| [Partial](#mods-with-known-issues) | 19 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 5 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,539 | Ran cleanly in repeated community multiplayer sessions. |
 
 ## Works in testing
 
-A passing result covers the features tested. See [recent compatibility checks](README.md#recent-compatibility-checks) for specific examples.
+A passing result covers the features tested. See [the latest checks](README.md#additional-checks-for-multiplayer-054) and [earlier checks](README.md#recent-compatibility-checks) for specific examples.
 
 | Mod | RimWorld tested | Multiplayer tested | Notes |
 | --- | --- | --- | --- |
@@ -44,11 +44,12 @@ A passing result covers the features tested. See [recent compatibility checks](R
 | [Numbers](https://steamcommunity.com/sharedfiles/filedetails/?id=1414302321) | 1.7.5026 | 0.54 |  |
 | [Perspective Shift](https://steamcommunity.com/sharedfiles/filedetails/?id=3686618980) | — | — |  |
 | [Progression: Education](https://steamcommunity.com/sharedfiles/filedetails/?id=3590863552) | 1.7.5026 | 0.54 |  |
-| [Replace Stuff - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3526354009) | 1.7.5026 | 0.54 |  |
+| [Quality Colors (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3513846773) | 1.7.5028 rev893 | 0.54 | Both players see the correct colors for legendary and awful weapon grades in Inspect after rejoin. |
+| [Replace Stuff - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3526354009) | 1.7.5028 rev893 | 0.54 | A paid wood-to-steel replacement resumes after rejoin and finishes the original wall once. |
 | [RimHUD](https://steamcommunity.com/sharedfiles/filedetails/?id=1508850027) | 1.7.5026 | 0.53 |  |
 | [RunAndGun Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3562365100) | 1.7.5011 | 0.49 |  |
 | [Smart Medicine - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3526251680) | 1.7.5026 | 0.54 |  |
-| [Smarter Construction](https://steamcommunity.com/sharedfiles/filedetails/?id=2202185773) | 1.7.5026 | 0.54 |  |
+| [Smarter Construction](https://steamcommunity.com/sharedfiles/filedetails/?id=2202185773) | 1.7.5028 rev893 | 0.54 | Separate colonies finish their interior walls before their entrances after rejoin. |
 | [Toggleable Overlays](https://steamcommunity.com/sharedfiles/filedetails/?id=3261316725) | — | — |  |
 | [Vanilla Animals Expanded — Royal Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=2858079457) | 1.7.5028 | 0.54 |  |
 | [Vanilla Animals Expanded — Waste Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=2962126499) | 1.7.5028 | 0.54 |  |
@@ -87,6 +88,8 @@ A passing result covers the features tested. See [recent compatibility checks](R
 | [Vanilla Races Expanded - Pigskin](https://steamcommunity.com/sharedfiles/filedetails/?id=3164798809) | 1.7.5028 | 0.54 |  |
 | [Vanilla Races Expanded - Waster](https://steamcommunity.com/sharedfiles/filedetails/?id=2983471725) | 1.7.5028 | 0.54 |  |
 | [Vanilla Social Interactions Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2439736083) | 1.7.5028 | 0.54 |  |
+| [Vanilla Temperature Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3202046258) | 1.7.5028 rev48 | 0.54 | Separate AC networks retain setpoints and allow the original unit to be unlinked and relinked after rejoin. |
+| [Vanilla Textures Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2016436324) | 1.7.5028 rev893 | 0.54 | Architect, Work and Schedule textures draw on all seats. Architect and Schedule presses stay local through rejoin. |
 | [Vanilla Traits Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2296404655) | 1.7.5028 | 0.54 |  |
 | [Vanilla UI+](https://steamcommunity.com/sharedfiles/filedetails/?id=3793535492) | 1.7.5026 | 0.54 |  |
 | [Vanilla Weapons Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1814383360) | 1.7.5028 | 0.54 |  |
@@ -117,6 +120,8 @@ A passing result covers the features tested. See [recent compatibility checks](R
 | [Ratkin Knights+](https://steamcommunity.com/sharedfiles/filedetails/?id=3394862242) | Partial | Only part of this mod has been tested and confirmed working so far. |
 | [Raven Race - Embers in Shadow](https://steamcommunity.com/sharedfiles/filedetails/?id=3781005562) | Partial | Only a rare multi-pawn drawing error is fixed; full mod gameplay is not yet tested. |
 | [Tech Advancing](https://steamcommunity.com/sharedfiles/filedetails/?id=735268789) | Partial | Research done by a player's pawns and separate colonies are not covered. |
+| [Vanilla Fishing Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1914064942) | Partial | Native catches without Odyssey need the [Vanilla Fishing add-on](mods/VanillaFishingMultiplayer) and a Multiplayer build with API 8. |
+| [Vanilla Hair Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1888705256) | Partial | Guest barber jobs need the [Vanilla Hair add-on](mods/VanillaHairMultiplayer). Hairstyle preview, Confirm, Cancel and waiting-job recovery passed. |
 | [Melee Animation 1.7 (Unofficial)](https://steamcommunity.com/sharedfiles/filedetails/?id=3825342740) | Broken | Player sword position breaks after the first draft/undraft. |
 | [NewRatkinPlus](https://steamcommunity.com/sharedfiles/filedetails/?id=1578693166) | Broken | Ratkin appearance, saved mod data, and prototype chainsword fire effects differ between host and joined players. |
 | [&#91;LTS&#93;Systems](https://steamcommunity.com/sharedfiles/filedetails/?id=2812826451) | Broken upstream | Ships a RimWorld 1.5 DLL that crashes on RimWorld 1.7; wait for an upstream 1.7 update. |

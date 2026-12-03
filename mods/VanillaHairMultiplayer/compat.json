@@ -1,0 +1,8 @@
+{
+  "mod": "Vanilla Hair Expanded",
+  "workshop": "1888705256",
+  "status": "partial",
+  "covers": "The original host and guest barber jobs open private hairstyle previews. Confirm and Cancel work in separate colonies, including when both jobs were waiting in an old save.",
+  "missing": "Separate tests for dye, beard changes, other pawn races, and simultaneous requests within the same colony remain open.",
+  "packageId": "rimworldmultiplayer.vanillahair"
+}

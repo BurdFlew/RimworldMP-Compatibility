@@ -1,0 +1,8 @@
+{
+ "mod": "Vanilla Fishing Expanded",
+ "workshop": "1914064942",
+ "status": "partial",
+ "covers": "The colony that catches fish owns its new stacks when Odyssey is disabled.",
+ "missing": "Fish traps, rare catches, and the separate Odyssey integration are outside this example. Needs a Rimworld Multiplayer build with ProductionScope support.",
+ "packageId": "rimworldmultiplayer.vanillafishing"
+}

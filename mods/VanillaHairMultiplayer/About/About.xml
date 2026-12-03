@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Vanilla Hair Multiplayer</name>
+  <packageId>rimworldmultiplayer.vanillahair</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>vanillaexpanded.vhe</packageId><displayName>Vanilla Hair Expanded</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=1888705256</steamWorkshopUrl></li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+    <li><packageId>rimworld.multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3825809806</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>vanillaexpanded.vhe</li><li>rimworld.multiplayer</li></loadAfter>
+  <description>Opens the original barber dialog for the player who ordered the job and shares the confirmed style.</description>
+</ModMetaData>

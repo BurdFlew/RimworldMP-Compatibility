@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Vanilla Fishing Expanded - Multiplayer</name>
+  <packageId>rimworldmultiplayer.vanillafishing</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Multiplayer compatibility add-on for Vanilla Fishing Expanded. The colony that catches fish owns its new stacks when Odyssey is disabled.</description>
+  <modDependencies>
+    <li><packageId>Rimworld.Multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3825809806</steamWorkshopUrl></li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+    <li><packageId>vanillaexpanded.vcef</packageId><displayName>Vanilla Fishing Expanded</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=1914064942</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>vanillaexpanded.vcef</li><li>rimworld.multiplayer</li></loadAfter>
+</ModMetaData>

@@ -32,7 +32,7 @@ pack and sends its declarations to the other games.
 ### 1. Make your mod compatible
 
 - **Your own mod:** add `src/RimworldMultiplayer.Api` to your project and ship
-  `RimworldMultiplayer.Api.dll` in your mod's `Assemblies` folder.
+  the generated `RimworldMultiplayer.Api.v8.dll` with your mod.
 - **Someone else's mod:** copy `examples/ExampleCompat` to `mods/<ModName>Multiplayer` and build a
   small add-on that targets that mod by name. Its author doesn't need to change anything.
 
@@ -73,6 +73,20 @@ Each add-on's DLLs land in its `Assemblies/` folder.
 
 Install an add-on on the host and on every player's game, loaded after the mod it supports and
 Rimworld Multiplayer.
+
+### Additional checks for Multiplayer 0.54
+
+These checks used Multiplayer 0.54 development builds. The Fishing and Hair examples are available as source and require a host build that supports the APIs they use.
+
+| Mod | Tested workflow | RimWorld |
+|---|---|---|
+| [Replace Stuff - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3526354009) | A paid wood-to-steel replacement resumes after rejoin and finishes the original wall once. | 1.7.5028 rev893 |
+| [Smarter Construction](https://steamcommunity.com/sharedfiles/filedetails/?id=2202185773) | Separate colonies finish their interior walls before their entrances after rejoin. | 1.7.5028 rev893 |
+| [Vanilla Temperature Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3202046258) | Separate AC networks retain setpoints and allow the original unit to be unlinked and relinked after rejoin. | 1.7.5028 rev48 |
+| [Vanilla Textures Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2016436324) | Architect, Work and Schedule textures draw on all seats. Architect and Schedule presses stay local through rejoin. | 1.7.5028 rev893 |
+| [Vanilla Fishing Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1914064942) | Native catches without Odyssey need the [Vanilla Fishing add-on](mods/VanillaFishingMultiplayer) and a Multiplayer build with API 8. | 1.7.5028 rev893 |
+| [Vanilla Hair Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1888705256) | Guest barber jobs need the [Vanilla Hair add-on](mods/VanillaHairMultiplayer). Hairstyle preview, Confirm, Cancel and waiting-job recovery passed. | 1.7.5028 rev893 |
+| [Quality Colors (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3513846773) | Both players see the correct colors for legendary and awful weapon grades in Inspect after rejoin. | 1.7.5028 rev893 |
 
 ### Recent compatibility checks
 
