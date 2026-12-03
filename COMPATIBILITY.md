@@ -127,8 +127,7 @@ A passing result covers the features tested. See [recent compatibility checks](R
 
 ## Community-clean
 
-These mods ran cleanly in repeated community multiplayer sessions and still await controlled testing.
-Entries with no recorded display name are listed by package ID.
+These mods ran cleanly in a repeated test-lab environment session and still await full compatibility testing. Entries with no recorded display name are listed by package ID. These mods are uncertain if fully compatible.
 
 <details>
 <summary>Show all 2,539 community-clean mods</summary>
