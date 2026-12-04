@@ -65,9 +65,9 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Vanilla Furniture Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1718190143) | 1.7.5028 | 0.54 |  |
 | [Vanilla Furniture Expanded - Architect](https://steamcommunity.com/sharedfiles/filedetails/?id=2608762624) | 1.7.5028 | 0.54 |  |
 | [Vanilla Furniture Expanded - Factory](https://steamcommunity.com/sharedfiles/filedetails/?id=3686924415) | 1.7.5028 | 0.54 |  |
-| [Vanilla Furniture Expanded - Farming](https://steamcommunity.com/sharedfiles/filedetails/?id=1957158779) | 1.7.5028 | 0.54 |  |
+| [Vanilla Furniture Expanded - Farming](https://steamcommunity.com/sharedfiles/filedetails/?id=1957158779) | 1.7.5028 | 0.54 | Powered sprinklers raised nearby rice growth from 40% to 44% at 07:00. The unpowered control stayed at 40%, and both values survived reload and rejoin. |
 | [Vanilla Furniture Expanded - Medical Module](https://steamcommunity.com/sharedfiles/filedetails/?id=1718191613) | 1.7.5028 | 0.54 |  |
-| [Vanilla Furniture Expanded - Power](https://steamcommunity.com/sharedfiles/filedetails/?id=2062943477) | 1.7.5028 | 0.54 |  |
+| [Vanilla Furniture Expanded - Power](https://steamcommunity.com/sharedfiles/filedetails/?id=2062943477) | 1.7.5028 | 0.54 | Advanced solar output matched at 3,000 W under open sky and 0 W under a roof, including after play resumed following reload. |
 | [Vanilla Furniture Expanded - Production](https://steamcommunity.com/sharedfiles/filedetails/?id=1880253632) | 1.7.5028 | 0.54 |  |
 | [Vanilla Furniture Expanded - Spacer Module](https://steamcommunity.com/sharedfiles/filedetails/?id=2028381079) | 1.7.5028 | 0.54 |  |
 | [Vanilla Ideology Expanded - Hats and Rags](https://steamcommunity.com/sharedfiles/filedetails/?id=2567387768) | 1.7.5028 | 0.54 |  |
