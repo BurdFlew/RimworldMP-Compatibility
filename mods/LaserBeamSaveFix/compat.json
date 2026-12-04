@@ -2,6 +2,6 @@
   "mod": "Vanilla Weapons Expanded - Laser",
   "workshop": "1989352844",
   "status": "partial",
-  "covers": "The add-on restores active beam visuals after reload. Laser rifle damage and warm-up, salvaged sniper Burn, Tesla EMP delivery, and the sniper heat effect passed scoped multiplayer tests.",
+  "covers": "The add-on restores active beam visuals after reload and discards orphaned visuals from older saves. Laser rifle damage and warm-up, salvaged sniper Burn, Tesla EMP delivery, and the sniper heat effect passed scoped multiplayer tests.",
   "missing": "The stock mod can log rendering errors when an active beam is reloaded. Live guest beam delivery, the rare critical overheat blast, and other weapon variants remain open."
 }
