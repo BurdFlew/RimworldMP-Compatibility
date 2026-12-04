@@ -1,10 +1,10 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,647 mods. Updated December 3, 2026.
+2,648 mods. Updated December 3, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
-| [Works in testing](#works-in-testing) | 82 | The tested multiplayer features worked. |
+| [Works in testing](#works-in-testing) | 83 | The tested multiplayer features worked. |
 | [Partial](#mods-with-known-issues) | 19 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 5 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
@@ -55,7 +55,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Vanilla Animals Expanded — Waste Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=2962126499) | 1.7.5028 | 0.54 |  |
 | [Vanilla Apparel Expanded — Accessories](https://steamcommunity.com/sharedfiles/filedetails/?id=2521176396) | 1.7.5028 | 0.54 |  |
 | [Vanilla Armour Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1814988282) | 1.7.5028 | 0.54 |  |
-| [Vanilla Backstories Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2861806869) | 1.7.5028 | 0.54 |  |
+| [Vanilla Backstories Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2861806869) | 1.7.5028 | 0.54 | A colonist kept Cave-in survivor and Pirate chef, their generated skills, the Greedy trait, and their Mining restriction through reload and rejoin. |
 | [Vanilla Base Generation Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3209927822) | 1.7.5028 | 0.54 |  |
 | [Vanilla Brewing Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2186560858) | 1.7.5028 | 0.54 |  |
 | [Vanilla Events Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1938420742) | 1.7.5028 | 0.54 |  |
@@ -77,6 +77,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Vanilla Ideology Expanded - Sophian Style](https://steamcommunity.com/sharedfiles/filedetails/?id=3194606539) | 1.7.5028 | 0.54 |  |
 | [Vanilla Plants Expanded - More Plants](https://steamcommunity.com/sharedfiles/filedetails/?id=2748889667) | 1.7.5021 | 0.53 |  |
 | [Vanilla Plants Expanded - Mushrooms](https://steamcommunity.com/sharedfiles/filedetails/?id=3006389281) | 1.7.5028 | 0.54 |  |
+| [Vanilla Plants Expanded - Succulents](https://steamcommunity.com/sharedfiles/filedetails/?id=2198652536) | 1.7.5028 | 0.54 | The host and a joined player chose aloe vera and jade plants in their own growing zones. Both choices survived reload and rejoin. |
 | [Vanilla Psycasts Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2842502659) | 1.7.5026 | 0.54 |  |
 | [Vanilla Races Expanded - Archon](https://steamcommunity.com/sharedfiles/filedetails/?id=3067715093) | 1.7.5028 | 0.54 |  |
 | [Vanilla Races Expanded - Custom Icons](https://steamcommunity.com/sharedfiles/filedetails/?id=2917311689) | 1.7.5028 | 0.54 |  |
@@ -93,7 +94,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Vanilla Traits Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2296404655) | 1.7.5028 | 0.54 |  |
 | [Vanilla UI+](https://steamcommunity.com/sharedfiles/filedetails/?id=3793535492) | 1.7.5026 | 0.54 |  |
 | [Vanilla Weapons Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1814383360) | 1.7.5028 | 0.54 |  |
-| [Vanilla Weapons Expanded - Frontier](https://steamcommunity.com/sharedfiles/filedetails/?id=2454918139) | 1.7.5028 | 0.54 |  |
+| [Vanilla Weapons Expanded - Frontier](https://steamcommunity.com/sharedfiles/filedetails/?id=2454918139) | 1.7.5028 | 0.54 | The host and a joined player equipped their original Frontier pistols, and the pistols stayed with the same colonists after reload and rejoin. |
 | [Vanilla Weapons Expanded - Non-Lethal](https://steamcommunity.com/sharedfiles/filedetails/?id=2454918354) | 1.7.5028 | 0.54 |  |
 | [Vehicle Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3014915404) | 1.7.5026 | 0.54 |  |
 | [Vehicle Map Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3426502333) | 1.7.5026 | 0.54 |  |
