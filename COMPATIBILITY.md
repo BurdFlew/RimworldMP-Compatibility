@@ -4,8 +4,8 @@
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
-| [Works in testing](#works-in-testing) | 83 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 19 | Some features work and others have known issues or still need testing. |
+| [Works in testing](#works-in-testing) | 82 | The tested multiplayer features worked. |
+| [Partial](#mods-with-known-issues) | 20 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 5 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,539 | Ran cleanly in repeated community multiplayer sessions. |
@@ -28,7 +28,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Designator Shapes](https://steamcommunity.com/sharedfiles/filedetails/?id=1235181370) | 1.7.5026 | 0.54 |  |
 | [Dubs Mint Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=1446523594) | 1.7.5026 | 0.53 |  |
 | [Easy Switch Weapon For CE](https://steamcommunity.com/sharedfiles/filedetails/?id=2941557940) | 1.7.5026 | 0.54 |  |
-| [Geological Landforms](https://steamcommunity.com/sharedfiles/filedetails/?id=2773943594) | 1.7.5028 | 0.54 |  |
+| [Geological Landforms](https://steamcommunity.com/sharedfiles/filedetails/?id=2773943594) | 1.7.5028 | 0.54 | The Terrain tab and nearby landform search kept each seat’s selection local. Landform details still matched after reload and rejoin. |
 | [Giddy-Up 2 - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) | 1.7.5028 | 0.54 |  |
 | [Hospitality (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3509486825) | 1.7.5026 | 0.54 |  |
 | [Hospitality: Casino](https://steamcommunity.com/sharedfiles/filedetails/?id=2939292644) | 1.7.5028 | 0.54 |  |
@@ -72,7 +72,6 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Vanilla Furniture Expanded - Spacer Module](https://steamcommunity.com/sharedfiles/filedetails/?id=2028381079) | 1.7.5028 | 0.54 |  |
 | [Vanilla Ideology Expanded - Hats and Rags](https://steamcommunity.com/sharedfiles/filedetails/?id=2567387768) | 1.7.5028 | 0.54 |  |
 | [Vanilla Ideology Expanded - Icons and Symbols](https://steamcommunity.com/sharedfiles/filedetails/?id=2552609458) | 1.7.5028 | 0.54 |  |
-| [Vanilla Ideology Expanded - Memes and Structures](https://steamcommunity.com/sharedfiles/filedetails/?id=2636329500) | 1.7.5028 | 0.54 |  |
 | [Vanilla Ideology Expanded - Relics and Artifacts](https://steamcommunity.com/sharedfiles/filedetails/?id=2564895018) | 1.7.5028 | 0.54 |  |
 | [Vanilla Ideology Expanded - Sophian Style](https://steamcommunity.com/sharedfiles/filedetails/?id=3194606539) | 1.7.5028 | 0.54 |  |
 | [Vanilla Plants Expanded - More Plants](https://steamcommunity.com/sharedfiles/filedetails/?id=2748889667) | 1.7.5021 | 0.53 |  |
@@ -123,6 +122,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Tech Advancing](https://steamcommunity.com/sharedfiles/filedetails/?id=735268789) | Partial | Research done by a player's pawns and separate colonies are not covered. |
 | [Vanilla Fishing Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1914064942) | Partial | Native catches without Odyssey need the [Vanilla Fishing add-on](mods/VanillaFishingMultiplayer) and a Multiplayer build with API 8. |
 | [Vanilla Hair Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1888705256) | Partial | Guest barber jobs need the [Vanilla Hair add-on](mods/VanillaHairMultiplayer). Hairstyle preview, Confirm, Cancel and waiting-job recovery passed. |
+| [Vanilla Ideology Expanded - Memes and Structures](https://steamcommunity.com/sharedfiles/filedetails/?id=2636329500) | Partial | Reloading a save clears the ancient postbox uninstall marker while the postbox stays in the work queue. Uninstall and Cancel work during play. |
 | [Melee Animation 1.7 (Unofficial)](https://steamcommunity.com/sharedfiles/filedetails/?id=3825342740) | Broken | Player sword position breaks after the first draft/undraft. |
 | [NewRatkinPlus](https://steamcommunity.com/sharedfiles/filedetails/?id=1578693166) | Broken | Ratkin appearance, saved mod data, and prototype chainsword fire effects differ between host and joined players. |
 | [&#91;LTS&#93;Systems](https://steamcommunity.com/sharedfiles/filedetails/?id=2812826451) | Broken upstream | Ships a RimWorld 1.5 DLL that crashes on RimWorld 1.7; wait for an upstream 1.7 update. |
