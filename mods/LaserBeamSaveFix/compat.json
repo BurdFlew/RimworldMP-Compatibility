@@ -1,0 +1,7 @@
+{
+  "mod": "Vanilla Weapons Expanded - Laser",
+  "workshop": "1989352844",
+  "status": "partial",
+  "covers": "The add-on restores active beam visuals after reload. Laser rifle damage and the weapon warm-up toggle were verified in multiplayer.",
+  "missing": "The stock mod can log rendering errors when an active beam is reloaded. Weapon variants and thermal effects have limited test coverage."
+}

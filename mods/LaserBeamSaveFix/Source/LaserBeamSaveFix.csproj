@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>LaserBeamSaveFix</AssemblyName>
+    <Nullable>enable</Nullable>
+    <VefReference>$(MSBuildProjectDirectory)/obj/vef/VEF.dll</VefReference>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="VEF"><HintPath>$(VefReference)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="ResolveVefReference" BeforeTargets="ResolveAssemblyReferences">
+    <DownloadFile Condition="!Exists('$(VefReference)')"
+        SourceUrl="https://raw.githubusercontent.com/Vanilla-Expanded/VanillaExpandedFramework/709375473bf9c75b1e6650e9e5f87bc31f2759fa/1.7/Assemblies/VEF.dll"
+        DestinationFolder="$(MSBuildProjectDirectory)/obj/vef" DestinationFileName="VEF.dll" />
+    <GetFileHash Files="$(VefReference)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="VefHash" />
+    </GetFileHash>
+    <Error Condition="'%(VefHash.FileHash)' != 'A4B1E400EA5200AAC0D0D86A5915CC08FC63030EA7ED92636FEA1EEF2D87F428'"
+        Text="The Vanilla Expanded Framework build reference has an unexpected SHA-256." />
+  </Target>
+</Project>

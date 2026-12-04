@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Vanilla Weapons Expanded - Laser Beam Save Fix</name>
+  <author>Rimworld Multiplayer contributors</author>
+  <packageId>rimworldmultiplayer.laserbeamsavefix</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Keeps active laser beams visible when a game is reloaded.</description>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+    <li><packageId>oskarpotocki.vanillafactionsexpanded.core</packageId><displayName>Vanilla Expanded Framework</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013</steamWorkshopUrl></li>
+    <li><packageId>vanillaexpanded.vwel</packageId><displayName>Vanilla Weapons Expanded - Laser</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=1989352844</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>brrainz.harmony</li><li>oskarpotocki.vanillafactionsexpanded.core</li><li>vanillaexpanded.vwel</li></loadAfter>
+</ModMetaData>
