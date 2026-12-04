@@ -1,11 +1,11 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,648 mods. Updated December 3, 2026.
+2,650 mods. Updated December 3, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
-| [Works in testing](#works-in-testing) | 82 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 20 | Some features work and others have known issues or still need testing. |
+| [Works in testing](#works-in-testing) | 83 | The tested multiplayer features worked. |
+| [Partial](#mods-with-known-issues) | 21 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 5 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,539 | Ran cleanly in repeated community multiplayer sessions. |
@@ -87,6 +87,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Vanilla Races Expanded - Phytokin](https://steamcommunity.com/sharedfiles/filedetails/?id=2927323805) | 1.7.5028 | 0.54 |  |
 | [Vanilla Races Expanded - Pigskin](https://steamcommunity.com/sharedfiles/filedetails/?id=3164798809) | 1.7.5028 | 0.54 |  |
 | [Vanilla Races Expanded - Waster](https://steamcommunity.com/sharedfiles/filedetails/?id=2983471725) | 1.7.5028 | 0.54 |  |
+| [Vanilla Skills Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3400246558) | 1.7.5028 | 0.54 | The host and a joined player each chose Sharpshooting for their own colonist. Both choices survived reload and rejoin. |
 | [Vanilla Social Interactions Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2439736083) | 1.7.5028 | 0.54 |  |
 | [Vanilla Temperature Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3202046258) | 1.7.5028 rev48 | 0.54 | Separate AC networks retain setpoints and allow the original unit to be unlinked and relinked after rejoin. |
 | [Vanilla Textures Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2016436324) | 1.7.5028 rev893 | 0.54 | Architect, Work and Schedule textures draw on all seats. Architect and Schedule presses stay local through rejoin. |
@@ -123,6 +124,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Vanilla Fishing Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1914064942) | Partial | Native catches without Odyssey need the [Vanilla Fishing add-on](mods/VanillaFishingMultiplayer) and a Multiplayer build with API 8. |
 | [Vanilla Hair Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1888705256) | Partial | Guest barber jobs need the [Vanilla Hair add-on](mods/VanillaHairMultiplayer). Hairstyle preview, Confirm, Cancel and waiting-job recovery passed. |
 | [Vanilla Ideology Expanded - Memes and Structures](https://steamcommunity.com/sharedfiles/filedetails/?id=2636329500) | Partial | Reloading a save clears the ancient postbox uninstall marker while the postbox stays in the work queue. Uninstall and Cancel work during play. |
+| [Vanilla Weapons Expanded - Laser](https://steamcommunity.com/sharedfiles/filedetails/?id=1989352844) | Partial | Reloading a save made while a laser beam is still active can cause a beam rendering error. The host and a joined player each fired a laser rifle. The clicked targets took matching damage on all three seats. |
 | [Melee Animation 1.7 (Unofficial)](https://steamcommunity.com/sharedfiles/filedetails/?id=3825342740) | Broken | Player sword position breaks after the first draft/undraft. |
 | [NewRatkinPlus](https://steamcommunity.com/sharedfiles/filedetails/?id=1578693166) | Broken | Ratkin appearance, saved mod data, and prototype chainsword fire effects differ between host and joined players. |
 | [&#91;LTS&#93;Systems](https://steamcommunity.com/sharedfiles/filedetails/?id=2812826451) | Broken upstream | Ships a RimWorld 1.5 DLL that crashes on RimWorld 1.7; wait for an upstream 1.7 update. |
