@@ -2,7 +2,7 @@
   "mod": "MANA ODYSSEY",
   "workshop": "3846855664",
   "status": "partial",
-  "covers": "On MANA ODYSSEY 1.0.4, host and guest Fireball and guest Flame Lance fired at the chosen targets. All seats agreed on the casts and kept the original learned spells when both guests returned.",
-  "missing": "Other targeting modes, held spells, artefact-only powers, Spellforge, the Magic Council, creature mages and caravans need their own checks.",
+  "covers": "On MANA ODYSSEY 1.0.4, host and guest casts used the native self, pawn and two-click line controls. Ground and direction casts also passed. Host and guest inscribed and cast their own restored Spellforge spells. Both authors could hide, show and delete their own spell, with one refund and cleanup on every seat.",
+  "missing": "Held-spell steering, non-pawn object targets, artefact-only powers, the Magic Council, creature mages and caravans need separate checks.",
   "packageId": "rimworldmultiplayer.manaodyssey"
 }
