@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using RimworldMultiplayer.Api;
@@ -29,6 +30,42 @@ internal static class SummonSpells
         harmony.Patch(native.GizmoOnGui,
             prefix: new HarmonyMethod(typeof(SummonSpells), nameof(ReadAutoBeforeClick)),
             postfix: new HarmonyMethod(typeof(SummonSpells), nameof(ForwardAutoChange)));
+
+        var tick = AccessTools.DeclaredMethod(native.SummonType, "CompPostTickInterval",
+            new[] { typeof(float).MakeByRefType(), typeof(int) });
+        var follow = AccessTools.DeclaredMethod(native.SummonType, "Follow", Type.EmptyTypes);
+        if (tick != null && follow != null)
+        {
+            var bindFaction = new HarmonyMethod(typeof(SummonSpells), nameof(UseMastersFaction));
+            harmony.Patch(tick, transpiler: bindFaction);
+            harmony.Patch(follow, transpiler: bindFaction);
+        }
+    }
+
+    private static IEnumerable<CodeInstruction> UseMastersFaction(IEnumerable<CodeInstruction> instructions)
+    {
+        var ofPlayer = AccessTools.PropertyGetter(typeof(Faction), nameof(Faction.OfPlayer));
+        var ownFaction = AccessTools.DeclaredMethod(typeof(SummonSpells), nameof(FactionForTravel));
+        foreach (var instruction in instructions)
+        {
+            if (instruction.Calls(ofPlayer))
+            {
+                yield return new CodeInstruction(OpCodes.Ldarg_0).MoveLabelsFrom(instruction).MoveBlocksFrom(instruction);
+                instruction.operand = ownFaction;
+            }
+            yield return instruction;
+        }
+    }
+
+    private static Faction FactionForTravel(HediffComp summon)
+    {
+        // Native travel checks OfPlayer before letting a summon follow. The
+        // authoritative world can tick a guest's summon in the host's faction
+        // context. Use its own mage, then let stock Follow move it into Pocket.
+        if (Multiplayer.InSession && Multiplayer.IsHost && Native?.Master.GetValue(summon) is Pawn master &&
+            master.Faction is { IsPlayer: true } faction && faction == summon.Pawn.Faction)
+            return faction;
+        return Faction.OfPlayer;
     }
 
     private static bool SendCast(HediffComp __instance, Pawn __0, object __1, LocalTargetInfo __2)
