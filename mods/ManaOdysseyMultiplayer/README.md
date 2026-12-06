@@ -26,12 +26,16 @@ colonies on the same map.
 | --- | --- |
 | Sun Lance and Cloud Titan | Host and guest redirects were visible to both guest games. The guest's Sun Lance cleared when an active cast was saved and reopened. The controlling player's Stop ended the tested casts across all games. |
 | Warden's ring | The host, original guest and originally late guest each cast Mana Shield from the exact ring without learning the spell. One charge was spent and the same balance survived save and rejoin. |
+| Warden ring reload | All three roles filled their original empty ring using two Mana Crystals. The ring kept its two charges after save and rejoin. |
 | Far Sight grimoire | All three roles read their original book from the native menu. The original book was consumed, no points were spent and the learned spell survived save and rejoin. |
 | Sanguis Blood Needle | All three roles created the summon, turned off its auto cast and aimed a manual cast. The targeting stayed on the acting player's game and all copies agreed on its cooldown. |
+| Sanguis caravan | The host, original guest and originally late guest each took the same creature along with its original mage. It survived both the predeparture save and the road save. |
 | Existing Spellforge recipes | A first-time late player received the two original learned recipes with the correct owners and points. The original records survived save and rejoin. |
+| Spellforge deletion | The host and original guest each deleted a previously saved recipe and got one refund. Following another save and rejoin on all three games, the refunds remained and both spells stayed gone. |
 
 The Council bribe route quotes and debits silver owned by the paying colony.
 A joined player confirmed 2,100 silver and only their balance changed. This
-payment code reads the owner table on the exact public 0.54 build. Other
-Council events, travelling summons, artefact reload and remaining untested
-systems keep whole-mod coverage partial.
+payment code reads the owner table on the exact public 0.54 build. Council letter visibility and scheduled events still need
+coverage for independent colonies. Summon return and transport, additional
+artefact and grimoire paths, and the immediate-death corpse case also remain
+open. Whole-mod coverage is partial.
