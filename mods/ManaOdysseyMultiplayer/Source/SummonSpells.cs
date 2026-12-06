@@ -5,7 +5,6 @@ using RimWorld;
 using RimworldMultiplayer.Api;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 
 namespace ManaOdysseyMultiplayer;
 
@@ -27,7 +26,9 @@ internal static class SummonSpells
         if (string.IsNullOrEmpty(CastAction) || string.IsNullOrEmpty(AutoAction)) return;
         Native = native;
         harmony.Patch(native.CastAt, prefix: new HarmonyMethod(typeof(SummonSpells), nameof(SendCast)));
-        harmony.Patch(native.GizmoOnGui, prefix: new HarmonyMethod(typeof(SummonSpells), nameof(SendAuto)));
+        harmony.Patch(native.GizmoOnGui,
+            prefix: new HarmonyMethod(typeof(SummonSpells), nameof(ReadAutoBeforeClick)),
+            postfix: new HarmonyMethod(typeof(SummonSpells), nameof(ForwardAutoChange)));
     }
 
     private static bool SendCast(HediffComp __instance, Pawn __0, object __1, LocalTargetInfo __2)
@@ -45,25 +46,31 @@ internal static class SummonSpells
         return false;
     }
 
-    private static bool SendAuto(Command __instance, Vector2 __0, float __1, ref GizmoResult __result)
+    private sealed record AutoClick(HediffComp Summon, Pawn Pawn, object Entry, Def Spell, bool Before);
+
+    private static void ReadAutoBeforeClick(Command __instance, out AutoClick? __state)
     {
+        __state = null;
         if (!Multiplayer.InSession || Native is not { } native || Event.current is not { } input ||
             input.type != EventType.MouseDown || input.button != 1 ||
-            !Mouse.IsOver(new Rect(__0.x, __0.y, __instance.GetWidth(__1), Gizmo.Height)) ||
             native.CommandSummon.GetValue(__instance) is not HediffComp { Pawn: { } pawn } summon ||
             native.CommandEntry.GetValue(__instance) is not { } entry ||
             native.Spell.GetValue(entry) is not Def spell)
-            return true;
+            return;
+        __state = new AutoClick(summon, pawn, entry, spell, (bool)native.Auto.GetValue(entry)!);
+    }
 
-        input.Use();
-        if (CanCommand(native, Multiplayer.LocalPlayer, summon, pawn))
-        {
-            bool enabled = !(bool)native.Auto.GetValue(entry)!;
-            (enabled ? SoundDefOf.Tick_High : SoundDefOf.Tick_Low).PlayOneShotOnCamera();
-            Multiplayer.RequestAction(AutoAction!, 1, new object?[] { pawn, spell.defName, enabled });
-        }
-        __result = new GizmoResult(GizmoState.Clear);
-        return false;
+    private static void ForwardAutoChange(AutoClick? __state)
+    {
+        if (__state is not { } click || Native is not { } native ||
+            native.Auto.GetValue(click.Entry) is not bool enabled || enabled == click.Before)
+            return;
+
+        // Let the original control perform its hit test and sound. Shared state
+        // changes only when the host accepts the same toggle for this summon.
+        native.Auto.SetValue(click.Entry, click.Before);
+        if (CanCommand(native, Multiplayer.LocalPlayer, click.Summon, click.Pawn))
+            Multiplayer.RequestAction(AutoAction!, 1, new object?[] { click.Pawn, click.Spell.defName, enabled });
     }
 
     private static bool Cast(Pawn pawn, Map map, string spellName, int targetId, int x, int z)

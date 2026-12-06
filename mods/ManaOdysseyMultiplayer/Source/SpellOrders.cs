@@ -47,6 +47,7 @@ internal static class SpellOrders
         HeldSpells.Install(assembly, harmony, Native.SpellType, Native.ContextFor, Native.CanAim);
         ForgeDeletion.Install(assembly, harmony);
         SummonSpells.Install(assembly, harmony, Native.SpellType);
+        CouncilBribes.Install(assembly, harmony);
     }
 
     internal static bool IsLearned(Pawn caster, Def spell) => Native?.IsLearned(caster, spell) == true;

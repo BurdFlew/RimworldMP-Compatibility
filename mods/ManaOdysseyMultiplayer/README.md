@@ -18,13 +18,19 @@ The host and a guest each used Raise Dead on the original human corpse after reo
 
 ### Workshop Multiplayer 0.54
 
-On the public 0.54 build, draft revision bf93081 passed the joined caster's
-native Sun Lance and Cloud Titan checks with a host and a second guest
-watching. All three games drew the redirected effects. Sun Lance reopened
-without a leftover beam. For Cloud Titan, only the casting guest received Stop
-and used it to end the original cast early.
+These checks ran on Steam's released Multiplayer 0.54 DLL with Mana Odyssey
+1.0.4 and RimWorld 1.7.5028 rev893 with Royalty. Each run used three separate
+colonies on the same map.
 
-The draft routes worn or equipped artefact spells through the original item.
-It also includes a candidate route for manual creature spells and their auto
-cast toggle. Travelling summons, the Magic Council, grimoires and other
-remaining systems need their own public-build checks.
+| Native action | Verified result |
+| --- | --- |
+| Sun Lance and Cloud Titan | Host and guest redirects were visible to both guest games. The guest's Sun Lance cleared when an active cast was saved and reopened. The controlling player's Stop ended the tested casts across all games. |
+| Warden's ring | The host, original guest and originally late guest each cast Mana Shield from the exact ring without learning the spell. One charge was spent and the same balance survived save and rejoin. |
+| Far Sight grimoire | All three roles read their original book from the native menu. The original book was consumed, no points were spent and the learned spell survived save and rejoin. |
+| Sanguis Blood Needle | All three roles created the summon, turned off its auto cast and aimed a manual cast. The targeting stayed on the acting player's game and all copies agreed on its cooldown. |
+| Existing Spellforge recipes | A first-time late player received the two original learned recipes with the correct owners and points. The original records survived save and rejoin. |
+
+The Council bribe route asks the host for a quote and limits payment to silver
+the acting player can control. Its native end-to-end test remains open.
+Council events, travelling summons, artefact reload and other untested systems
+keep whole-mod coverage partial.
