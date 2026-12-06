@@ -1,14 +1,14 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,650 mods. Updated December 3, 2026.
+2,671 mods. Updated December 5, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
-| [Works in testing](#works-in-testing) | 83 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 21 | Some features work and others have known issues or still need testing. |
+| [Works in testing](#works-in-testing) | 111 | The tested multiplayer features worked. |
+| [Partial](#mods-with-known-issues) | 22 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 5 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
-| [Community-clean](#community-clean) | 2,539 | Ran cleanly in repeated community multiplayer sessions. |
+| [Community-clean](#community-clean) | 2,531 | Ran cleanly in repeated community multiplayer sessions. |
 
 ## Works in testing
 
@@ -17,16 +17,29 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | Mod | RimWorld tested | Multiplayer tested | Notes |
 | --- | --- | --- | --- |
 | [&#91;DN&#93; Custom Mote Maker](https://steamcommunity.com/sharedfiles/filedetails/?id=2608665616) | 1.7.5026 | 0.54 |  |
+| [&#91;NL&#93; Custom Portraits](https://steamcommunity.com/sharedfiles/filedetails/?id=1569605867) | 1.7.5028 rev893 | 0.54 | The original pawn’s portrait reflected the apparel change and kept it after rejoin. |
 | [Achtung&#33;](https://steamcommunity.com/sharedfiles/filedetails/?id=730936602) | 1.7.5026 | 0.53 |  |
 | [Alpha Memes](https://steamcommunity.com/sharedfiles/filedetails/?id=2661356814) | 1.7.5026 | 0.54 |  |
+| [Architect Icons](https://steamcommunity.com/sharedfiles/filedetails/?id=1195427067) | 1.7.5028 rev893 | 0.54 | Opening Architect and its Production category through their icons stayed local. |
+| [Architect Menu Optimizer](https://steamcommunity.com/sharedfiles/filedetails/?id=3697920753) | 1.7.5028 rev893 | 0.54 | Reopening Architect and placing the original Wood floor worked before and after rejoin. |
+| [Better Architect Menu](https://steamcommunity.com/sharedfiles/filedetails/?id=3563882422) | 1.7.5028 rev893 | 0.54 | The Architect search found Wood floor and placed the owned blueprint. |
+| [Better Workbench Management](https://steamcommunity.com/sharedfiles/filedetails/?id=935982361) | 1.7.5028 rev893 | 0.54 | The new order of bills on two owned workbenches survived rejoin. |
+| [BetterInfoCard](https://steamcommunity.com/sharedfiles/filedetails/?id=2890920739) | 1.7.5028 rev893 | 0.54 | Switching between the two original parkas showed the correct Market value each time. |
 | [Biome Transitions](https://steamcommunity.com/sharedfiles/filedetails/?id=2814391846) | 1.7.5028 | 0.54 |  |
+| [Bionic icons](https://steamcommunity.com/sharedfiles/filedetails/?id=1677616980) | 1.7.5028 rev893 | 0.54 | The original bionic arm and organic kidney displayed their respective icons. |
 | [Blood Animations](https://steamcommunity.com/sharedfiles/filedetails/?id=3228047321) | 1.7.5026 | 0.54 |  |
+| [Camera+](https://steamcommunity.com/sharedfiles/filedetails/?id=867467808) | 1.7.5028 rev893 | 0.54 | The extra close zoom stayed local and worked again after guest rejoin. |
 | [Character Editor](https://steamcommunity.com/sharedfiles/filedetails/?id=1874644848) | 1.7.5026 | 0.54 |  |
 | [Choose Your Medicine](https://steamcommunity.com/sharedfiles/filedetails/?id=2937201140) | 1.7.5026 | 0.54 |  |
+| [CM Color Coded Mood Bar &#91;1.1+&#93;](https://steamcommunity.com/sharedfiles/filedetails/?id=2006605356) | 1.7.5028 rev893 | 0.54 | Two pawns crossing different mood thresholds showed the corresponding bar colors. |
 | [Combat Extended](https://steamcommunity.com/sharedfiles/filedetails/?id=3822862833) | 1.7.5028 | 0.54 |  |
 | [Common Sense](https://steamcommunity.com/sharedfiles/filedetails/?id=1561769193) | 1.7.5026 | 0.54 |  |
+| [Compact Hediffs](https://steamcommunity.com/sharedfiles/filedetails/?id=2031734067) | 1.7.5028 rev893 | 0.54 | The native Health pane showed the two wounds in the expected group. |
+| [Damage Indicators &#91;1.7&#93;](https://steamcommunity.com/sharedfiles/filedetails/?id=2016331497) | 1.7.5028 rev893 | 0.54 | One melee hit produced one damage indicator on each viewing seat. |
 | [Designator Shapes](https://steamcommunity.com/sharedfiles/filedetails/?id=1235181370) | 1.7.5026 | 0.54 |  |
+| [DragSelect](https://steamcommunity.com/sharedfiles/filedetails/?id=2599942235) | 1.7.5028 rev893 | 0.54 | Host and guest dragged over their own Work priorities, and the changes survived rejoin. |
 | [Dubs Mint Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=1446523594) | 1.7.5026 | 0.53 |  |
+| [Dubs Mint Minimap](https://steamcommunity.com/sharedfiles/filedetails/?id=1662119905) | 1.7.5028 rev893 | 0.54 | Clicking the minimap moved only the acting player’s camera. |
 | [Easy Switch Weapon For CE](https://steamcommunity.com/sharedfiles/filedetails/?id=2941557940) | 1.7.5026 | 0.54 |  |
 | [Geological Landforms](https://steamcommunity.com/sharedfiles/filedetails/?id=2773943594) | 1.7.5028 | 0.54 | The Terrain tab and nearby landform search kept each seat’s selection local. Landform details still matched after reload and rejoin. |
 | [Giddy-Up 2 - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) | 1.7.5028 | 0.54 |  |
@@ -36,21 +49,34 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Immortals](https://steamcommunity.com/sharedfiles/filedetails/?id=1984905966) | 1.7.5026 | 0.54 |  |
 | [ISEKAI DUNGEONS ADD-ON - Isekai RPG Leveling](https://steamcommunity.com/sharedfiles/filedetails/?id=3813394602) | 1.7.5026 | 0.54 |  |
 | [Layered Apparel 2.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3632480044) | 1.7.5026 | 0.54 |  |
+| [Level Up!](https://steamcommunity.com/sharedfiles/filedetails/?id=1701592470) | 1.7.5028 rev893 | 0.54 | The owner saw one notification when their pawn reached Plants level 5. |
 | [LWM's Deep Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=1617282896) | 1.7.5026 | 0.53 | Use maintained Workshop item 3532608331 on RimWorld 1.7 (legacy item 1617282896 crashes on the Contents tab). |
 | [Map Preview](https://steamcommunity.com/sharedfiles/filedetails/?id=2800857642) | 1.7.5028 | 0.54 |  |
 | [Melee Animation](https://steamcommunity.com/sharedfiles/filedetails/?id=2944488802) | 1.7.5026 | 0.54 |  |
+| [Misc. Training](https://steamcommunity.com/sharedfiles/filedetails/?id=717575199) | 1.7.5028 | 0.54 | A joined player’s pawn practiced at the shooting target in view of both players. |
 | [MoeLotl Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3292351432) | 1.7.5026 | 0.54 |  |
+| [Nice Bill Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3520130671) | 1.7.5028 rev893 | 0.54 | Host and guest changed only the selected bill count, and the counts survived rejoin. |
+| [Nice Health Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3328729902) | 1.7.5028 rev893 | 0.54 | Host and guest changed the selected pawn’s medical care setting, and it survived rejoin. |
+| [Nice Inventory Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3609897594) | 1.7.5028 rev893 | 0.54 | Host and guest equipped their original inventory knives, and both swaps survived rejoin. |
 | [Nice Plants Menu](https://steamcommunity.com/sharedfiles/filedetails/?id=3685058533) | 1.7.5026 | 0.53 |  |
 | [Numbers](https://steamcommunity.com/sharedfiles/filedetails/?id=1414302321) | 1.7.5026 | 0.54 |  |
 | [Perspective Shift](https://steamcommunity.com/sharedfiles/filedetails/?id=3686618980) | — | — |  |
 | [Progression: Education](https://steamcommunity.com/sharedfiles/filedetails/?id=3590863552) | 1.7.5026 | 0.54 |  |
 | [Quality Colors (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3513846773) | 1.7.5028 rev893 | 0.54 | Both players see the correct colors for legendary and awful weapon grades in Inspect after rejoin. |
+| [Readable Numbers](https://steamcommunity.com/sharedfiles/filedetails/?id=3762441264) | 1.7.5028 rev893 | 0.54 | The formatted count updated for the original item stack. |
 | [Replace Stuff - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3526354009) | 1.7.5028 rev893 | 0.54 | A paid wood-to-steel replacement resumes after rejoin and finishes the original wall once. |
 | [RimHUD](https://steamcommunity.com/sharedfiles/filedetails/?id=1508850027) | 1.7.5026 | 0.53 |  |
+| [RPG Style Inventory Revamped](https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213) | 1.7.5028 rev893 | 0.54 | Host and guest dropped their original meal stacks using the mod’s Gear list. |
 | [RunAndGun Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3562365100) | 1.7.5011 | 0.49 |  |
+| [Show Hair Under Stuff](https://steamcommunity.com/sharedfiles/filedetails/?id=3255379190) | 1.7.5028 rev893 | 0.54 | The selected pawn drew the original hair and hat together after rejoin. |
+| [SimpleCameraSetting](https://steamcommunity.com/sharedfiles/filedetails/?id=3232415388) | 1.7.5028 rev893 | 0.54 | The extra zoom moved only the acting player’s camera and worked again after rejoin. |
 | [Smart Medicine - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3526251680) | 1.7.5026 | 0.54 |  |
+| [Smart Speed](https://steamcommunity.com/sharedfiles/filedetails/?id=1504723424) | 1.7.5028 rev893 | 0.54 | Ultrafast respected the Anyone and Host-only permissions in the tested settings. |
 | [Smarter Construction](https://steamcommunity.com/sharedfiles/filedetails/?id=2202185773) | 1.7.5028 rev893 | 0.54 | Separate colonies finish their interior walls before their entrances after rejoin. |
 | [Toggleable Overlays](https://steamcommunity.com/sharedfiles/filedetails/?id=3261316725) | — | — |  |
+| [Trade UI Revised](https://steamcommunity.com/sharedfiles/filedetails/?id=2683622537) | 1.7.5028 | 0.54 | Host and guest each traded with an NPC caravan in a shared colony. |
+| [Trait Rarity Colors](https://steamcommunity.com/sharedfiles/filedetails/?id=1751884355) | 1.7.5028 rev893 | 0.54 | The native toggle displayed both tested trait colors on the selected pawn. |
+| [Useful Marks](https://steamcommunity.com/sharedfiles/filedetails/?id=3506573327) | 1.7.5028 rev893 | 0.54 | The selected pawn kept its assigned crown marker after rejoin. |
 | [Vanilla Animals Expanded — Royal Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=2858079457) | 1.7.5028 | 0.54 |  |
 | [Vanilla Animals Expanded — Waste Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=2962126499) | 1.7.5028 | 0.54 |  |
 | [Vanilla Apparel Expanded — Accessories](https://steamcommunity.com/sharedfiles/filedetails/?id=2521176396) | 1.7.5028 | 0.54 |  |
@@ -99,6 +125,8 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Vehicle Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3014915404) | 1.7.5026 | 0.54 |  |
 | [Vehicle Map Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3426502333) | 1.7.5026 | 0.54 |  |
 | [Visceral Anatomy - Gore &#38; Regeneration](https://steamcommunity.com/sharedfiles/filedetails/?id=3826188628) | 1.7.5026 | 0.54 |  |
+| [Visible Raid Points](https://steamcommunity.com/sharedfiles/filedetails/?id=2562730174) | 1.7.5028 rev893 | 0.54 | The two original raid letters showed the correct raid points to their respective recipients after rejoin. |
+| [What's That Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2258431182) | 1.7.5028 rev893 | 0.54 | Inspect showed the correct source for the tested modded and stock objects. |
 
 ## Mods with known issues
 
@@ -113,6 +141,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Dub's Paint Shop](https://steamcommunity.com/sharedfiles/filedetails/?id=1579516669) | Partial | Only paint-grid syncing is covered; painting actions are not yet covered. |
 | [Follow Cam](https://steamcommunity.com/sharedfiles/filedetails/?id=3724388977) | Partial | Full feature coverage is not tested. |
 | [Hegemony - Faction Territories and Vassalage 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3825320105) | Partial | Vassal setup, diplomacy, wars, economy, caravans and deliveries are not covered. |
+| [Loading Progress](https://steamcommunity.com/sharedfiles/filedetails/?id=3535481557) | Partial | The progress overlay displays during cold startup. Joined players reach the game, but the overlay does not display their save-loading stages. |
 | [ModularWeapons 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3497834944) | Partial | Full feature coverage is not tested. |
 | [Pawn Rules (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3024243615) | Partial | Restrictions, defaults, rename, delete and import are not covered. |
 | [Pick Up And Haul](https://steamcommunity.com/sharedfiles/filedetails/?id=1279012058) | Partial | Only part of this mod has been tested and confirmed working so far. |
@@ -138,7 +167,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 These mods ran cleanly in a repeated test-lab environment session and still await full compatibility testing. Entries with no recorded display name are listed by package ID. These mods are uncertain if fully compatible.
 
 <details>
-<summary>Show all 2,539 community-clean mods</summary>
+<summary>Show all 2,531 community-clean mods</summary>
 
 - ["Guillotine" Heavy Anti-Tank Rifle](https://steamcommunity.com/sharedfiles/filedetails/?id=3723643637)
 - [1trickPwnyta's Anomaly Patch](https://steamcommunity.com/sharedfiles/filedetails/?id=3242000764)
@@ -268,7 +297,6 @@ These mods ran cleanly in a repeated test-lab environment session and still awai
 - [&#91;MUS&#93;捕鱼装饰 FishingDecorative](https://steamcommunity.com/sharedfiles/filedetails/?id=2981211719)
 - [&#91;MUS&#93;逆重飞船舱壁贴图替换 Gravship Hull Texture](https://steamcommunity.com/sharedfiles/filedetails/?id=3528453599)
 - [&#91;NL&#93; Apparel Paper Pattern](https://steamcommunity.com/sharedfiles/filedetails/?id=2480887589)
-- [&#91;NL&#93; Custom Portraits](https://steamcommunity.com/sharedfiles/filedetails/?id=1569605867)
 - [&#91;NL&#93; Dynamic Portraits 汉化](https://steamcommunity.com/sharedfiles/filedetails/?id=3461359451)
 - [&#91;NL&#93; Facial Animation - 1.7 Compatibility Patch](https://steamcommunity.com/sharedfiles/filedetails/?id=3821248395)
 - [&#91;NL&#93; Facial Animation - WIP 简中汉化补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3457860194)
@@ -469,7 +497,6 @@ These mods ran cleanly in a repeated test-lab environment session and still awai
 - [Aquariums&#33;](https://steamcommunity.com/sharedfiles/filedetails/?id=3478462020)
 - `archilyte.wrk.thigappe`
 - [Architect Icons: Improved](https://steamcommunity.com/sharedfiles/filedetails/?id=2879451234)
-- [Architect Menu Optimizer](https://steamcommunity.com/sharedfiles/filedetails/?id=3697920753)
 - [Architecture of the Rim (incl. corners)](https://steamcommunity.com/sharedfiles/filedetails/?id=3330807313)
 - [Archotech Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1442734859)
 - [Archotech Expanded Prosthetics](https://steamcommunity.com/sharedfiles/filedetails/?id=1467604976)
@@ -598,7 +625,6 @@ These mods ran cleanly in a repeated test-lab environment session and still awai
 - [Biomes&#33; Fossils](https://steamcommunity.com/sharedfiles/filedetails/?id=3100958580)
 - [Biomes&#33; Oasis](https://steamcommunity.com/sharedfiles/filedetails/?id=2538518381)
 - [Biomes&#33; Polluted Lands](https://steamcommunity.com/sharedfiles/filedetails/?id=3390196656)
-- [Bionic icons](https://steamcommunity.com/sharedfiles/filedetails/?id=1677616980)
 - [Bionic modularity](https://steamcommunity.com/sharedfiles/filedetails/?id=3589154549)
 - [BioReactor (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3307031939)
 - [Biotech Expansion - Mammalia](https://steamcommunity.com/sharedfiles/filedetails/?id=2878084431)
@@ -707,7 +733,6 @@ These mods ran cleanly in a repeated test-lab environment session and still awai
 - [Combat Training (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2778569619)
 - [Comfort Bunny](https://steamcommunity.com/sharedfiles/filedetails/?id=3836181293)
 - [Common Sense - opportunistic cleaning patch](https://steamcommunity.com/sharedfiles/filedetails/?id=2822058610)
-- [Compact Hediffs](https://steamcommunity.com/sharedfiles/filedetails/?id=2031734067)
 - [Compact Hediffs 1.7 Fix](https://steamcommunity.com/sharedfiles/filedetails/?id=3829731117)
 - [Compact Hediffs&#95;zh](https://steamcommunity.com/sharedfiles/filedetails/?id=3256133883)
 - [Complementary Odyssey](https://steamcommunity.com/sharedfiles/filedetails/?id=3546612303)
@@ -1818,7 +1843,6 @@ These mods ran cleanly in a repeated test-lab environment session and still awai
 - [Ratkin: Promised land Ruleless Moustate](https://steamcommunity.com/sharedfiles/filedetails/?id=3204817310)
 - [RatkinApperal+ Compatibility](https://steamcommunity.com/sharedfiles/filedetails/?id=2757213433)
 - [Re-armable Traps](https://steamcommunity.com/sharedfiles/filedetails/?id=3615883317)
-- [Readable Numbers](https://steamcommunity.com/sharedfiles/filedetails/?id=3762441264)
 - [Real Faction Guest (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2886929245)
 - [Real Faction Guest (Forked)](https://steamcommunity.com/sharedfiles/filedetails/?id=3302093855)
 - [Realistic Collision Damage](https://steamcommunity.com/sharedfiles/filedetails/?id=3779895127)
@@ -2043,7 +2067,6 @@ These mods ran cleanly in a repeated test-lab environment session and still awai
 - [Show Buildable Material Count](https://steamcommunity.com/sharedfiles/filedetails/?id=3245101540)
 - [Show Days to Rot in Info Window](https://steamcommunity.com/sharedfiles/filedetails/?id=3008486548)
 - [Show Detailed Dates](https://steamcommunity.com/sharedfiles/filedetails/?id=3346332305)
-- [Show Hair Under Stuff](https://steamcommunity.com/sharedfiles/filedetails/?id=3255379190)
 - [Show Known Techprints](https://steamcommunity.com/sharedfiles/filedetails/?id=2920370783)
 - [Show Me Your Tools - Forked](https://steamcommunity.com/sharedfiles/filedetails/?id=3774821567)
 - [Show Me Your Tools - Forked 汉化 ZH简繁](https://steamcommunity.com/sharedfiles/filedetails/?id=3791311169)
@@ -2099,7 +2122,6 @@ These mods ran cleanly in a repeated test-lab environment session and still awai
 - [Smart Medicine 简中汉化](https://steamcommunity.com/sharedfiles/filedetails/?id=3462416885)
 - [Smart Meditation](https://steamcommunity.com/sharedfiles/filedetails/?id=2800676538)
 - [Smart Odyssey](https://steamcommunity.com/sharedfiles/filedetails/?id=3522762411)
-- [Smart Speed](https://steamcommunity.com/sharedfiles/filedetails/?id=1504723424)
 - [Smart Speed&#95;zh](https://steamcommunity.com/sharedfiles/filedetails/?id=3231575678)
 - [Smart Turret Covering](https://steamcommunity.com/sharedfiles/filedetails/?id=2636621800)
 - [Smarter Visitors - 简&#38;繁中文汉化包](https://steamcommunity.com/sharedfiles/filedetails/?id=3016251606)
@@ -2255,7 +2277,6 @@ These mods ran cleanly in a repeated test-lab environment session and still awai
 - [Trading Spot](https://steamcommunity.com/sharedfiles/filedetails/?id=3507108484)
 - [Trait and Backstory Icons](https://steamcommunity.com/sharedfiles/filedetails/?id=2873494547)
 - [Trait Extraction and Injection](https://steamcommunity.com/sharedfiles/filedetails/?id=3290448999)
-- [Trait Rarity Colors](https://steamcommunity.com/sharedfiles/filedetails/?id=1751884355)
 - [Trait Rarity Colors简体中文汉化包](https://steamcommunity.com/sharedfiles/filedetails/?id=2785892711)
 - [Trait Slots Plus](https://steamcommunity.com/sharedfiles/filedetails/?id=3217782973)
 - [Traits Plus](https://steamcommunity.com/sharedfiles/filedetails/?id=2564461841)
