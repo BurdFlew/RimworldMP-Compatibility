@@ -2,7 +2,7 @@
   "mod": "MANA ODYSSEY",
   "workshop": "3846855664",
   "status": "partial",
-  "covers": "On MANA ODYSSEY 1.0.4 and Workshop Multiplayer 0.54, a joined player redirected Sun Lance and Cloud Titan. All three games saw the effects. Stop ended Cloud Titan and reopening a save cleared the old Sun Lance effect.",
-  "missing": "Other spells and seats on the released build, Council payments and letters, artefact actions, and summons need qualification with this version.",
+  "covers": "On Mana Odyssey 1.0.4 and Workshop Multiplayer 0.54, the tested native spells, Spellforge, Warden ring, Far Sight levels, summon controls and same-map caravan round trip work. The host and both guests keep independent Council scores, quotes and silver. The tested fine, census, warrant, legacy save and first-time late join preserve their original colony.",
+  "missing": "Additional Council event and response paths, summon map closure and transport, remaining artefact and grimoire paths, and optional integrations need qualification.",
   "packageId": "rimworldmultiplayer.manaodyssey"
 }
