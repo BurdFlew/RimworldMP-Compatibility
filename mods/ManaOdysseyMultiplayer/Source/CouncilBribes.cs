@@ -10,6 +10,7 @@ namespace ManaOdysseyMultiplayer;
 internal static class CouncilBribes
 {
     private static Bindings? Native;
+    private static PublishedOwnership? Ownership;
     private static string? QuoteAction;
     private static string? PayAction;
 
@@ -20,6 +21,7 @@ internal static class CouncilBribes
     {
         if (!Multiplayer.Supports(nameof(Multiplayer.RegisterLocalMethod)) ||
             Bindings.From(assembly) is not { } native ||
+            PublishedOwnership.FromLoadedBuild() is not { } ownership ||
             Multiplayer.RegisterLocalMethod(typeof(Confirmation), nameof(Confirmation.Pay))?
                 .StartsWith("installed|", StringComparison.Ordinal) != true)
             return;
@@ -31,6 +33,7 @@ internal static class CouncilBribes
         if (string.IsNullOrEmpty(QuoteAction) || string.IsNullOrEmpty(PayAction)) return;
 
         Native = native;
+        Ownership = ownership;
         harmony.Patch(native.ClickBribe, prefix: new HarmonyMethod(typeof(CouncilBribes), nameof(AskHost)));
         harmony.Patch(native.BribeMap, prefix: new HarmonyMethod(typeof(CouncilBribes), nameof(UseQuotedMap)));
         harmony.Patch(native.Silver, postfix: new HarmonyMethod(typeof(CouncilBribes), nameof(UsePayersSilver)));
@@ -101,9 +104,12 @@ internal static class CouncilBribes
         notoriety = null!;
         int player = Multiplayer.CurrentPlayer;
         if (!Multiplayer.IsHost || !map.IsPlayerHome || !HasPawn(map, player) ||
-            Native?.Notoriety.GetValue(null) is not { } component)
+            Multiplayer.Player(player) is not { Connected: true, IsSpectator: false } member ||
+            Native?.Notoriety.GetValue(null) is not { } component || member.Colony < 0)
             return false;
-        scope = new PaymentScope(map, player);
+        var rules = Ownership?.Rules.GetValue(null);
+        if (member.Colony > 0 && rules == null) return false;
+        scope = new PaymentScope(map, member.Colony, rules);
         notoriety = component;
         return true;
     }
@@ -121,11 +127,32 @@ internal static class CouncilBribes
 
     private static void UsePayersSilver(ref IEnumerable<Thing> __result, Map __0)
     {
-        if (payment is { } scope && scope.Map == __0)
-            __result = __result.Where(thing => Multiplayer.CanControl(scope.Player, thing));
+        if (payment is { Colony: > 0 } scope && scope.Map == __0 && Ownership is { } ownership)
+            __result = __result.Where(thing => ownership.Owner.Invoke(scope.Rules, new object[] { thing }) is int owner &&
+                owner == scope.Colony);
     }
 
-    private sealed record PaymentScope(Map Map, int Player);
+    private sealed record PaymentScope(Map Map, int Colony, object? Rules);
+
+    // Steam 0.54's control and use queries also permit taking shared or loose
+    // items. A bribe needs the actual owner of a stack. Read the existing
+    // owner table only on the exact Workshop module whose contract we tested.
+    private sealed record PublishedOwnership(PropertyInfo Rules, MethodInfo Owner)
+    {
+        private static readonly Guid Workshop054 = new("650db408-0d8e-4045-9ae4-0b32cb63c4f8");
+
+        internal static PublishedOwnership? FromLoadedBuild()
+        {
+            var multiplayer = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(assembly =>
+                assembly.GetName().Name == "ColonyTogether.Prototype" &&
+                assembly.ManifestModule.ModuleVersionId == Workshop054);
+            var context = multiplayer?.GetType("ColonyTogether.OwnershipContext");
+            var rules = context == null ? null : AccessTools.DeclaredProperty(context, "Rules");
+            var owner = rules == null ? null : AccessTools.DeclaredMethod(rules.PropertyType, "Owner", new[] { typeof(Thing) });
+            return rules?.GetMethod is { IsStatic: true } && owner is { IsStatic: false } && owner.ReturnType == typeof(int)
+                ? new(rules, owner) : null;
+        }
+    }
 
     private sealed record Confirmation(Window Window, Map Map, int Fee)
     {

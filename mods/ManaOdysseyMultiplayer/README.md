@@ -30,7 +30,8 @@ colonies on the same map.
 | Sanguis Blood Needle | All three roles created the summon, turned off its auto cast and aimed a manual cast. The targeting stayed on the acting player's game and all copies agreed on its cooldown. |
 | Existing Spellforge recipes | A first-time late player received the two original learned recipes with the correct owners and points. The original records survived save and rejoin. |
 
-The Council bribe route asks the host for a quote and limits payment to silver
-the acting player can control. Its native end-to-end test remains open.
-Council events, travelling summons, artefact reload and other untested systems
-keep whole-mod coverage partial.
+The Council bribe route quotes and debits silver owned by the paying colony.
+A joined player confirmed 2,100 silver and only their balance changed. This
+payment code reads the owner table on the exact public 0.54 build. Other
+Council events, travelling summons, artefact reload and remaining untested
+systems keep whole-mod coverage partial.
