@@ -1,11 +1,11 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,650 mods. Updated December 3, 2026.
+2,651 mods. Updated December 5, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
 | [Works in testing](#works-in-testing) | 83 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 21 | Some features work and others have known issues or still need testing. |
+| [Partial](#mods-with-known-issues) | 22 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 5 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,539 | Ran cleanly in repeated community multiplayer sessions. |
@@ -113,6 +113,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Dub's Paint Shop](https://steamcommunity.com/sharedfiles/filedetails/?id=1579516669) | Partial | Only paint-grid syncing is covered; painting actions are not yet covered. |
 | [Follow Cam](https://steamcommunity.com/sharedfiles/filedetails/?id=3724388977) | Partial | Full feature coverage is not tested. |
 | [Hegemony - Faction Territories and Vassalage 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3825320105) | Partial | Vassal setup, diplomacy, wars, economy, caravans and deliveries are not covered. |
+| [MANA ODYSSEY](https://steamcommunity.com/sharedfiles/filedetails/?id=3846855664) | Partial | With the [MANA Odyssey add-on](mods/ManaOdysseyMultiplayer), host and guest Fireball and guest Flame Lance passed on MANA ODYSSEY 1.0.4 with Multiplayer 0.54 in testing. The original mages kept their spells when both guests returned. Other targeting modes, Spellforge, the Magic Council and summons need separate checks. |
 | [ModularWeapons 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3497834944) | Partial | Full feature coverage is not tested. |
 | [Pawn Rules (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3024243615) | Partial | Restrictions, defaults, rename, delete and import are not covered. |
 | [Pick Up And Haul](https://steamcommunity.com/sharedfiles/filedetails/?id=1279012058) | Partial | Only part of this mod has been tested and confirmed working so far. |
