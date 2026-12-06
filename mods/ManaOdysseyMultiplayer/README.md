@@ -16,4 +16,15 @@ The host and a guest redirected Sun Lance and Cloud Titan. All three games drew 
 
 The host and a guest each used Raise Dead on the original human corpse after reopening a save. All three games saw the same raised pawn in the caster's colony after another save and rejoin.
 
-Artefact-only powers, the Magic Council, summons and published Multiplayer builds need separate checks.
+### Workshop Multiplayer 0.54
+
+On the public 0.54 build, draft revision bf93081 passed the joined caster's
+native Sun Lance and Cloud Titan checks with a host and a second guest
+watching. All three games drew the redirected effects. Sun Lance reopened
+without a leftover beam. For Cloud Titan, only the casting guest received Stop
+and used it to end the original cast early.
+
+The draft routes worn or equipped artefact spells through the original item.
+It also includes a candidate route for manual creature spells and their auto
+cast toggle. Travelling summons, the Magic Council, grimoires and other
+remaining systems need their own public-build checks.

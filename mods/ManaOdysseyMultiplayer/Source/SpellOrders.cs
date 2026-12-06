@@ -46,6 +46,7 @@ internal static class SpellOrders
             prefix: new HarmonyMethod(typeof(SpellOrders), nameof(SendPlayerOrder)));
         HeldSpells.Install(assembly, harmony, Native.SpellType, Native.ContextFor, Native.CanAim);
         ForgeDeletion.Install(assembly, harmony);
+        SummonSpells.Install(assembly, harmony, Native.SpellType);
     }
 
     internal static bool IsLearned(Pawn caster, Def spell) => Native?.IsLearned(caster, spell) == true;
