@@ -2,7 +2,7 @@
   "mod": "MANA ODYSSEY",
   "workshop": "3846855664",
   "status": "partial",
-  "covers": "On MANA ODYSSEY 1.0.4, host and guest casts used the native self, pawn and two-click line controls. Ground and direction casts also passed. Host and guest inscribed and cast their own restored Spellforge spells. Both authors could hide, show and delete their own spell, with one refund and cleanup on every seat.",
-  "missing": "Held-spell steering, non-pawn object targets, artefact-only powers, the Magic Council, creature mages and caravans need separate checks.",
+  "covers": "On MANA ODYSSEY 1.0.4, host and guest casts used native self, pawn, two-click line, ground, direction, steel-item and human-corpse targets. Both guests saw Sun Lance follow its new aim. Host and guest inscribed and cast their own restored Spellforge spells. Both authors could hide, show and delete their own spell, with one refund and cleanup on every seat.",
+  "missing": "Artefact-only powers, the Magic Council, summons, creature mages, caravans and published Multiplayer builds need separate checks.",
   "packageId": "rimworldmultiplayer.manaodyssey"
 }

@@ -2,9 +2,9 @@
 
 This add-on routes learned and forged spells through the host. The host checks control of the caster, the learned level, the owner of a forged recipe and the original targeting conditions. It then runs Mana Odyssey's native cast order with the chosen ground cell, direction, pawn or object, line, or caster.
 
-When you click a steerable spell while it is active, the add-on opens the original targeting picker on your game. The host checks that the same cast is still running before moving its effect.
+When you click a steerable spell while it is active, the add-on opens the original targeting picker on your game. Guests on the map can see Sun Lance and Cloud Titan follow the cast. The controlling player can use Mana Odyssey's Stop command. The host checks that the same cast is still running before moving or ending it.
 
-It binds the MANA ODYSSEY 1.0.3 and 1.0.4 Workshop assemblies. It requires RimWorld 1.7 with Royalty, Harmony and a Rimworld Multiplayer build that provides host actions, the player control query and snapshot apply callbacks. Install the add-on on the host and every guest after both mods.
+It binds the MANA ODYSSEY 1.0.3 and 1.0.4 Workshop assemblies. It requires RimWorld 1.7 with Royalty, Harmony and a Rimworld Multiplayer build that provides host actions, the player control query and snapshot apply callbacks. The guest effects and Stop command also use host fields, local components, local fields, player messages and local command callbacks. Install the add-on on the host and every guest after both mods.
 
 From the repository root, build with `dotnet build mods/ManaOdysseyMultiplayer/Source -c Release`.
 
@@ -12,4 +12,8 @@ On MANA ODYSSEY 1.0.4, RimWorld 1.7.5028 rev893 and a Rimworld Multiplayer 0.54 
 
 The host and a guest redirected an active Sun Lance after reopening the save. The host, original guest and late guest each used Cloud Litter to move the selected steel, and all three games saw it arrive. The late guest received both existing level-one Spellforge spells on the first connection. Both original authors cast their spells after the save reopened and both guests returned.
 
-Guests can see Sun Lance's fire without seeing the beam. Corpse targets, other held spells, solely artefact-granted powers, the Magic Council, summons and published Multiplayer builds need separate checks.
+The host and a guest redirected Sun Lance and Cloud Titan. All three games drew each held effect at the new aim. After saving with a guest's Sun Lance still running, the host and both guests reopened without an abandoned beam or Stop command. The host used Stop on Sun Lance and Cloud Titan, and the guest used Stop on Cloud Titan after rejoining. Each click ended its cast early and cleared both guest effects.
+
+The host and a guest each used Raise Dead on the original human corpse after reopening a save. All three games saw the same raised pawn in the caster's colony after another save and rejoin.
+
+Artefact-only powers, the Magic Council, summons and published Multiplayer builds need separate checks.
