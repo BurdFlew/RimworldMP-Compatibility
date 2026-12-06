@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>MANA Odyssey Multiplayer</name>
+  <packageId>rimworldmultiplayer.manaodyssey</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>jellycreative.amanaodyssey</packageId><displayName>MANA ODYSSEY</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3846855664</steamWorkshopUrl></li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
+    <li><packageId>rimworld.multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3825809806</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>jellycreative.amanaodyssey</li><li>rimworld.multiplayer</li></loadAfter>
+  <description>Lets players cast learned ground and directional spells in multiplayer.</description>
+</ModMetaData>
