@@ -13,6 +13,7 @@ internal static class CouncilBribes
     private static PublishedOwnership? Ownership;
     private static string? QuoteAction;
     private static string? PayAction;
+    private static string? DemandAction;
 
     [ThreadStatic]
     private static PaymentScope? payment;
@@ -32,18 +33,26 @@ internal static class CouncilBribes
             policy: ActionPolicy.CancelNullArguments);
         if (string.IsNullOrEmpty(QuoteAction) || string.IsNullOrEmpty(PayAction)) return;
 
+        DemandAction = Multiplayer.RegisterAction(typeof(CouncilBribes), nameof(AnswerDemand),
+            policy: ActionPolicy.CancelNullArguments);
+        Multiplayer.RegisterLocalMethod(typeof(DemandDecision), nameof(DemandDecision.Accept));
+        Multiplayer.RegisterLocalMethod(typeof(DemandDecision), nameof(DemandDecision.Decline));
         Native = native;
         Ownership = ownership;
         harmony.Patch(native.ClickBribe, prefix: new HarmonyMethod(typeof(CouncilBribes), nameof(AskHost)));
         harmony.Patch(native.BribeMap, prefix: new HarmonyMethod(typeof(CouncilBribes), nameof(UseQuotedMap)));
+        if (!string.IsNullOrEmpty(DemandAction))
+            harmony.Patch(native.DemandChoices, postfix: new HarmonyMethod(typeof(CouncilBribes), nameof(RouteDemandChoices)));
         harmony.Patch(native.Silver, postfix: new HarmonyMethod(typeof(CouncilBribes), nameof(UsePayersSilver)));
     }
 
     private static bool AskHost(Window __instance)
     {
         if (!Multiplayer.InSession || Native is not { } native) return true;
-        var map = Find.CurrentMap;
-        if (map == null || !HasPawn(map, Multiplayer.LocalPlayer))
+        var map = CouncilColonies.Separate
+            ? CouncilColonies.HomeMap(Faction.OfPlayer, Find.CurrentMap)
+            : Find.CurrentMap;
+        if (!CouncilColonies.Separate && (map == null || !HasPawn(map, Multiplayer.LocalPlayer)))
             map = Find.Maps.FirstOrDefault(candidate => HasPawn(candidate, Multiplayer.LocalPlayer));
         if (map == null) return false;
 
@@ -69,6 +78,7 @@ internal static class CouncilBribes
     private static string QuoteBribe(Map map)
     {
         if (!TryScope(map, out var scope, out var notoriety)) return "";
+        using var colony = scope.Faction is { } owner ? new CouncilColonies.Scope(owner) : (CouncilColonies.Scope?)null;
         var previous = payment;
         payment = scope;
         try
@@ -85,6 +95,7 @@ internal static class CouncilBribes
     private static bool PayBribe(Map map, int quotedFee)
     {
         if (quotedFee < 0 || !TryScope(map, out var scope, out var notoriety)) return false;
+        using var colony = scope.Faction is { } owner ? new CouncilColonies.Scope(owner) : (CouncilColonies.Scope?)null;
         var previous = payment;
         payment = scope;
         try
@@ -103,15 +114,85 @@ internal static class CouncilBribes
         scope = null!;
         notoriety = null!;
         int player = Multiplayer.CurrentPlayer;
-        if (!Multiplayer.IsHost || !map.IsPlayerHome || !HasPawn(map, player) ||
-            Multiplayer.Player(player) is not { Connected: true, IsSpectator: false } member ||
-            Native?.Notoriety.GetValue(null) is not { } component || member.Colony < 0)
+        if (!Multiplayer.IsHost || !map.IsPlayerHome ||
+            Multiplayer.Player(player) is not { Connected: true, IsSpectator: false } member || member.Colony < 0)
             return false;
-        var rules = Ownership?.Rules.GetValue(null);
-        if (member.Colony > 0 && rules == null) return false;
-        scope = new PaymentScope(map, member.Colony, rules);
-        notoriety = component;
+
+        Faction? owner = null;
+        if (CouncilColonies.Separate)
+        {
+            owner = map.mapPawns.AllPawnsSpawned.FirstOrDefault(pawn => pawn.Faction?.IsPlayer == true &&
+                pawn.RaceProps.Humanlike && !pawn.IsPrisoner && OwnerOf(pawn) == member.Colony &&
+                Multiplayer.CanControl(player, pawn))?.Faction;
+            if (owner == null || CouncilColonies.ForFaction(owner) is not { } state) return false;
+            notoriety = state;
+        }
+        else
+        {
+            if (!HasPawn(map, player) || Native?.Notoriety.GetValue(null) is not { } state) return false;
+            notoriety = state;
+        }
+
+        if (member.Colony > 0 && Ownership?.Rules.GetValue(null) == null) return false;
+        scope = new PaymentScope(map, member.Colony, owner);
         return true;
+    }
+
+    private static bool AnswerDemand(Map map, int id, bool pay)
+    {
+        if (!CouncilColonies.Separate || !TryScope(map, out var scope, out var notoriety) ||
+            scope.Faction is not { } owner || Native!.DemandMap.GetValue(notoriety) != map ||
+            Native.Pending.Invoke(notoriety, new object[] { id }) is not true)
+            return false;
+
+        using var colony = new CouncilColonies.Scope(owner);
+        var previous = payment;
+        payment = scope;
+        try
+        {
+            Native.Answer.Invoke(notoriety, new object[] { pay });
+            return Native.Pending.Invoke(notoriety, new object[] { id }) is false;
+        }
+        finally
+        {
+            payment = previous;
+        }
+    }
+
+    private static void RouteDemandChoices(Letter __instance, ref IEnumerable<DiaOption> __result)
+    {
+        if (!CouncilColonies.Separate || Native is not { } native ||
+            CouncilColonies.ForFaction(Faction.OfPlayer) is not { } state ||
+            native.DemandMap.GetValue(state) is not Map map ||
+            native.LetterId.GetValue(__instance) is not int id ||
+            CouncilColonies.Anchor(Faction.OfPlayer) is not { } pawn || OwnerOf(pawn) is not (> 0 and var colony))
+            return;
+
+        var previous = payment;
+        payment = new PaymentScope(map, colony, Faction.OfPlayer);
+        DiaOption[] options;
+        try
+        {
+            options = __result.ToArray();
+        }
+        finally
+        {
+            payment = previous;
+        }
+
+        if (options.Length == 3)
+        {
+            var decision = new DemandDecision(map, id);
+            options[0].action = decision.Accept;
+            options[1].action = decision.Decline;
+        }
+        __result = options;
+    }
+
+    internal static int OwnerOf(Thing thing)
+    {
+        if (Ownership is not { } ownership || ownership.Rules.GetValue(null) is not { } rules) return -1;
+        return ownership.Owner.Invoke(rules, new object[] { thing }) is int owner ? owner : -1;
     }
 
     private static bool HasPawn(Map map, int player) => map.IsPlayerHome &&
@@ -127,12 +208,18 @@ internal static class CouncilBribes
 
     private static void UsePayersSilver(ref IEnumerable<Thing> __result, Map __0)
     {
-        if (payment is { Colony: > 0 } scope && scope.Map == __0 && Ownership is { } ownership)
-            __result = __result.Where(thing => ownership.Owner.Invoke(scope.Rules, new object[] { thing }) is int owner &&
-                owner == scope.Colony);
+        if (payment is { Colony: > 0 } scope && scope.Map == __0)
+            __result = __result.Where(thing => OwnerOf(thing) == scope.Colony);
     }
 
-    private sealed record PaymentScope(Map Map, int Colony, object? Rules);
+    private sealed record PaymentScope(Map Map, int Colony, Faction? Faction);
+
+    private sealed record DemandDecision(Map Map, int Id)
+    {
+        internal void Accept() => Send(true);
+        internal void Decline() => Send(false);
+        private void Send(bool pay) => Multiplayer.RequestAction(DemandAction!, 1, new object?[] { Map, Id, pay });
+    }
 
     // Steam 0.54's control and use queries also permit taking shared or loose
     // items. A bribe needs the actual owner of a stack. Read the existing
@@ -168,14 +255,16 @@ internal static class CouncilBribes
     }
 
     private sealed record Bindings(PropertyInfo Notoriety, PropertyInfo BribeDays, MethodInfo BribeMap,
-        MethodInfo ClickBribe, MethodInfo CannotBribe, MethodInfo BribeFee, MethodInfo Bribe, MethodInfo Silver)
+        MethodInfo ClickBribe, MethodInfo CannotBribe, MethodInfo BribeFee, MethodInfo Bribe, MethodInfo Silver,
+        PropertyInfo DemandMap, MethodInfo Pending, MethodInfo Answer, MethodInfo DemandChoices, FieldInfo LetterId)
     {
         internal static Bindings? From(Assembly assembly)
         {
             var notoriety = assembly.GetType("ManaOdyssey.Council.GameComponent_Notoriety");
             var events = assembly.GetType("ManaOdyssey.Council.CouncilEvents");
             var window = assembly.GetType("ManaOdyssey.Hud.Window_CouncilLetter");
-            if (notoriety == null || events == null || window == null) return null;
+            var letter = assembly.GetType("ManaOdyssey.Council.ChoiceLetter_CouncilDemand");
+            if (notoriety == null || events == null || window == null || letter == null) return null;
 
             var singleton = AccessTools.DeclaredProperty(notoriety, "Self");
             var days = AccessTools.DeclaredProperty(notoriety, "BribeDays");
@@ -185,12 +274,20 @@ internal static class CouncilBribes
             var fee = AccessTools.DeclaredMethod(notoriety, "BribeFee", Type.EmptyTypes);
             var bribe = AccessTools.DeclaredMethod(notoriety, "Bribe", Type.EmptyTypes);
             var silver = AccessTools.DeclaredMethod(events, "Silver", new[] { typeof(Map) });
+            var demandMap = AccessTools.DeclaredProperty(notoriety, "DemandMap");
+            var pending = AccessTools.DeclaredMethod(notoriety, "Pending", new[] { typeof(int) });
+            var answer = AccessTools.DeclaredMethod(notoriety, "Answer", new[] { typeof(bool) });
+            var choices = AccessTools.DeclaredPropertyGetter(letter, "Choices");
+            var letterId = AccessTools.DeclaredField(letter, "id");
+            if (demandMap?.PropertyType != typeof(Map) || pending?.ReturnType != typeof(bool) ||
+                answer?.ReturnType != typeof(void) || choices?.ReturnType != typeof(IEnumerable<DiaOption>) ||
+                letterId?.FieldType != typeof(int)) return null;
             if (singleton?.PropertyType != notoriety || days?.PropertyType != typeof(float) ||
                 map?.ReturnType != typeof(Map) || click?.ReturnType != typeof(void) ||
                 refuse?.ReturnType != typeof(string) || fee?.ReturnType != typeof(int) ||
                 bribe?.ReturnType != typeof(bool) || silver?.ReturnType != typeof(IEnumerable<Thing>))
                 return null;
-            return new(singleton, days, map, click, refuse, fee, bribe, silver);
+            return new(singleton, days, map, click, refuse, fee, bribe, silver, demandMap, pending, answer, choices, letterId);
         }
     }
 }
