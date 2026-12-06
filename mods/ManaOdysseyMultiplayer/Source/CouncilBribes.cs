@@ -199,10 +199,15 @@ internal static class CouncilBribes
         map.mapPawns.AllPawnsSpawned.Any(pawn => pawn.RaceProps.Humanlike && !pawn.IsPrisoner &&
             pawn.Faction?.IsPlayer == true && Multiplayer.CanControl(player, pawn));
 
-    private static bool UseQuotedMap(ref Map __result)
+    private static bool UseQuotedMap(ref Map? __result)
     {
-        if (payment is not { } scope) return true;
-        __result = scope.Map;
+        if (payment is { } scope)
+        {
+            __result = scope.Map;
+            return false;
+        }
+        if (!CouncilColonies.Separate) return true;
+        __result = CouncilColonies.HomeMap(CouncilColonies.ViewFaction, Find.CurrentMap);
         return false;
     }
 

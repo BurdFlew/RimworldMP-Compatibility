@@ -19,6 +19,7 @@ internal static class CouncilColonies
     private static FieldInfo? demandMages;
     private static FieldInfo[] demandFields = Array.Empty<FieldInfo>();
     private static FieldInfo? starLetter;
+    private static PropertyInfo? stars;
     private static PropertyInfo? demandMap;
     private static Type? demandLetterType;
 
@@ -48,6 +49,7 @@ internal static class CouncilColonies
         demandFields = new[] { "demand", "demandFee", "demandUntil", "demandId", "demandLord", "demandMages" }
             .Select(name => AccessTools.DeclaredField(type, name)).ToArray();
         starLetter = AccessTools.DeclaredField(type, "letter");
+        stars = AccessTools.DeclaredProperty(type, "Stars");
         tick = AccessTools.DeclaredMethod(type, nameof(GameComponent.GameComponentTick));
         disband = AccessTools.DeclaredMethod(type, "Disband");
         native = type;
@@ -130,6 +132,7 @@ internal static class CouncilColonies
                 .Select(pawn => pawn?.Faction).OfType<Faction>().Where(owner => owner.IsPlayer).Distinct().ToArray();
             var owner = named is { Length: 1 } ? named[0] : (demandMap!.GetValue(root) as Map)?.ParentFaction;
             int id = (int)demandId!.GetValue(root)!;
+            int deadline = (int)demandFields[2].GetValue(root)!;
             saved.LastDemand = Math.Max(saved.LastDemand, id);
             if (owner is { IsPlayer: true } && owner != home)
             {
@@ -140,12 +143,7 @@ internal static class CouncilColonies
                     field.SetValue(root, field.FieldType.IsValueType ? Activator.CreateInstance(field.FieldType) : null);
                 }
             }
-            var migratedLetter = Find.LetterStack?.LettersListForReading.FirstOrDefault(
-                letter => letter.GetType() == demandLetterType && (int)AccessTools.DeclaredField(demandLetterType, "id").GetValue(letter)! == id);
-            // An old demand retains the recipient recorded by the existing letter.
-            // New demands are assigned to the faction as they enter the letter stack.
-            if (migratedLetter != null && owner is { IsPlayer: true } && Anchor(owner) is { } pawn)
-                SetTargets(migratedLetter, pawn);
+            ReassignLegacyDemand(id, owner?.IsPlayer == true ? owner : home, deadline);
         }
 
         // The old journal, cooldown, and next incident are kept once, with the
@@ -156,7 +154,34 @@ internal static class CouncilColonies
             foreach (var notice in stack.LettersListForReading.Where(letter => letter.def.defName == "MO_CouncilStars").ToArray())
                 stack.RemoveLetter(notice);
             starLetter!.SetValue(root, null);
+            foreach (var owner in PlayerFactions())
+            {
+                if (ForFaction(owner) is not { } state) continue;
+                using var scope = new Scope(owner);
+                ShowCouncilNotice(state, (int)stars!.GetValue(state)!);
+            }
         }
+    }
+
+    private static void ReassignLegacyDemand(int id, Faction owner, int deadline)
+    {
+        // The old audience was already attached to the old letter. Replace
+        // the active letter, retaining the same demand and remaining time.
+        if (Find.LetterStack is not { } stack || Anchor(owner) is not { } pawn) return;
+        var field = AccessTools.DeclaredField(demandLetterType, "id");
+        if (stack.LettersListForReading.OfType<ChoiceLetter>().FirstOrDefault(
+            letter => letter.GetType() == demandLetterType && (int)field.GetValue(letter)! == id) is not { } old)
+            return;
+        int remaining = deadline - Find.TickManager.TicksGame;
+        if (remaining <= 0) return;
+        var replacement = (LetterWithTimeout)LetterMaker.MakeLetter(old.Label, old.Text, old.def,
+            old.lookTargets, old.relatedFaction);
+        field.SetValue(replacement, id);
+        replacement.StartTimeout(remaining);
+        SetTargets(replacement, pawn);
+        stack.RemoveLetter(old);
+        using var scope = new Scope(owner);
+        stack.ReceiveLetter(replacement, playSound: false);
     }
 
     private static void SelectState(ref object? __result)
@@ -283,11 +308,14 @@ internal static class CouncilColonies
         if (!Multiplayer.IsHost || Find.LetterStack is not { } stack) return false;
         var owner = ViewFaction;
         var def = DefDatabase<LetterDef>.GetNamed("MO_CouncilStars");
-        var letter = stack.LettersListForReading.FirstOrDefault(candidate => candidate.def == def &&
-            candidate.lookTargets?.targets.FirstOrDefault().Thing?.Faction == owner);
+        var saved = Saved!;
+        var letter = saved.NoticeIds.TryGetValue(owner.loadID, out int noticeId)
+            ? stack.LettersListForReading.FirstOrDefault(candidate => candidate.def == def && candidate.ID == noticeId)
+            : null;
         if (__0 == 0)
         {
             if (letter != null) stack.RemoveLetter(letter);
+            saved.NoticeIds.Remove(owner.loadID);
             starLetter!.SetValue(__instance, null);
             return false;
         }
@@ -297,6 +325,7 @@ internal static class CouncilColonies
             letter.Label = "MO_Stars_Label".Translate();
             SetTargets(letter, pawn);
             stack.ReceiveLetter(letter);
+            saved.NoticeIds[owner.loadID] = letter.ID;
         }
         starLetter!.SetValue(__instance, letter);
         return false;
@@ -331,6 +360,7 @@ public sealed class ColonyCouncilState : GameComponent
     private List<ColonyEntry> colonies = new();
     internal int HomeFaction = -1;
     internal int LastDemand;
+    internal Dictionary<int, int> NoticeIds = new();
 
     public ColonyCouncilState(Game game) => this.game = game;
 
@@ -348,7 +378,12 @@ public sealed class ColonyCouncilState : GameComponent
         Scribe_Values.Look(ref HomeFaction, "manaOdysseyHomeFaction", -1);
         Scribe_Values.Look(ref LastDemand, "manaOdysseyLastDemand");
         Scribe_Collections.Look(ref colonies, "manaOdysseyColonyCouncil", LookMode.Deep);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) colonies ??= new List<ColonyEntry>();
+        Scribe_Collections.Look(ref NoticeIds, "manaOdysseyCouncilNotices", LookMode.Value, LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            colonies ??= new List<ColonyEntry>();
+            NoticeIds ??= new Dictionary<int, int>();
+        }
     }
 
     public sealed class ColonyEntry : IExposable
