@@ -43,10 +43,12 @@ internal static class SpellOrders
         var harmony = new Harmony(PatchId);
         harmony.Patch(Native.Order,
             prefix: new HarmonyMethod(typeof(SpellOrders), nameof(SendPlayerOrder)));
+        HeldSpells.Install(assembly, harmony, Native.SpellType, Native.ContextFor, Native.CanAim);
         ForgeDeletion.Install(assembly, harmony);
     }
 
     internal static bool IsLearned(Pawn caster, Def spell) => Native?.IsLearned(caster, spell) == true;
+    internal static bool Knows(Pawn caster, Def spell) => Native?.Knows(caster, spell) == true;
 
     private static bool SendPlayerOrder(object __0, LocalTargetInfo __1, LocalTargetInfo __2)
     {
@@ -120,7 +122,7 @@ internal static class SpellOrders
         return true;
     }
 
-    private static LocalTargetInfo ResolveThing(Map map, int id)
+    internal static LocalTargetInfo ResolveThing(Map map, int id)
     {
         var thing = map.listerThings.AllThings.FirstOrDefault(candidate => candidate.thingIDNumber == id);
         return thing is { Spawned: true, Destroyed: false } && thing.Map == map
