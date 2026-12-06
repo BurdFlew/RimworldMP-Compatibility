@@ -35,7 +35,8 @@ internal static class CouncilColonies
     internal static void Install(Assembly assembly, Harmony harmony)
     {
         // Only the 1.0.4 release has the Council state layout replayed by this add-on.
-        if (assembly.ManifestModule.ModuleVersionId != new Guid("7a80e629-2800-41c1-8bc4-8298ee9d06bb")) return;
+        if (!CouncilBribes.Installed ||
+            assembly.ManifestModule.ModuleVersionId != new Guid("7a80e629-2800-41c1-8bc4-8298ee9d06bb")) return;
         var type = assembly.GetType("ManaOdyssey.Council.GameComponent_Notoriety")!;
         var events = assembly.GetType("ManaOdyssey.Council.CouncilEvents")!;
         var council = assembly.GetType("ManaOdyssey.Council.GameComponent_MagicCouncil")!;
@@ -76,6 +77,9 @@ internal static class CouncilColonies
         harmony.Patch(AccessTools.DeclaredMethod(type, "Changed"),
             transpiler: Patch(nameof(ScopeFactionAndPawns)));
 
+        foreach (var method in new[] { "Send", "Assault" })
+            harmony.Patch(AccessTools.DeclaredMethod(events, method), prefix: Patch(nameof(ForCouncilEvent)),
+                finalizer: Patch(nameof(RestoreEventColony)));
         harmony.Patch(AccessTools.DeclaredMethod(events, "Spare"), prefix: Patch(nameof(ForPawn)),
             transpiler: Patch(nameof(ScopeFactionAndPawns)), finalizer: Patch(nameof(Restore)));
         foreach (var nested in events.GetNestedTypes(BindingFlags.NonPublic))
@@ -99,9 +103,23 @@ internal static class CouncilColonies
     {
         if (Saved is not { } saved || Root is not { } root) return null;
         if (Multiplayer.IsHost && saved.HomeFaction < 0)
-            Migrate(saved, root, Faction.OfPlayer);
+            Migrate(saved, root, LegacyHomeFaction());
         if (saved.HomeFaction == owner.loadID) return root;
         return saved.Find(owner.loadID, Multiplayer.IsHost ? native : null);
+    }
+
+    private static Faction LegacyHomeFaction()
+    {
+        int group = Multiplayer.Player(Multiplayer.LocalPlayer)?.Colony ?? -1;
+        if (group > 0)
+        {
+            var pawn = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive
+                .FirstOrDefault(candidate => candidate.Faction?.IsPlayer == true && candidate.RaceProps.Humanlike &&
+                    CouncilBribes.OwnerOf(candidate) == group);
+            if (pawn?.Faction is { } owner) return owner;
+        }
+        return Find.Maps.FirstOrDefault(map => map.IsPlayerHome && map.ParentFaction?.IsPlayer == true)?.ParentFaction
+            ?? Faction.OfPlayer;
     }
 
     private static void Migrate(ColonyCouncilState saved, GameComponent root, Faction home)
@@ -213,6 +231,11 @@ internal static class CouncilColonies
     }
 
     private static void Restore(Scope? __state) => __state?.Dispose();
+
+    private static void ForCouncilEvent(out IDisposable? __state) =>
+        __state = Separate && Multiplayer.IsHost ? CouncilBribes.EnterEventColony(ViewFaction) : null;
+
+    private static void RestoreEventColony(IDisposable? __state) => __state?.Dispose();
 
     private static bool TickColonies(GameComponent __instance)
     {
