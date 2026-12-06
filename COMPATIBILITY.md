@@ -4,8 +4,8 @@
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
-| [Works in testing](#works-in-testing) | 19 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 117 | Some features work and others have known issues or still need testing. |
+| [Works in testing](#works-in-testing) | 15 | The tested multiplayer features worked. |
+| [Partial](#mods-with-known-issues) | 121 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 5 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,531 | Ran cleanly in repeated community multiplayer sessions. |
@@ -26,12 +26,8 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [CM Color Coded Mood Bar &#91;1.1+&#93;](https://steamcommunity.com/sharedfiles/filedetails/?id=2006605356) | Dec&nbsp;3,&nbsp;2026 | — | 1.7.5028 rev893 | 0.54 |
 | [Compact Hediffs](https://steamcommunity.com/sharedfiles/filedetails/?id=2031734067) | Dec&nbsp;3,&nbsp;2026 | — | 1.7.5028 rev893 | 0.54 |
 | [Damage Indicators &#91;1.7&#93;](https://steamcommunity.com/sharedfiles/filedetails/?id=2016331497) | Dec&nbsp;3,&nbsp;2026 | — | 1.7.5028 rev893 | 0.54 |
-| [Level Up!](https://steamcommunity.com/sharedfiles/filedetails/?id=1701592470) | Dec&nbsp;3,&nbsp;2026 | — | 1.7.5028 rev893 | 0.54 |
-| [Misc. Training](https://steamcommunity.com/sharedfiles/filedetails/?id=717575199) | Dec&nbsp;3,&nbsp;2026 | — | 1.7.5028 | 0.54 |
 | [Perspective Shift](https://steamcommunity.com/sharedfiles/filedetails/?id=3686618980) | Nov&nbsp;12,&nbsp;2026 | — | — | — |
-| [Readable Numbers](https://steamcommunity.com/sharedfiles/filedetails/?id=3762441264) | Dec&nbsp;3,&nbsp;2026 | — | 1.7.5028 rev893 | 0.54 |
 | [RPG Style Inventory Revamped](https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213) | Dec&nbsp;3,&nbsp;2026 | — | 1.7.5028 rev893 | 0.54 |
-| [Show Hair Under Stuff](https://steamcommunity.com/sharedfiles/filedetails/?id=3255379190) | Dec&nbsp;3,&nbsp;2026 | — | 1.7.5028 rev893 | 0.54 |
 | [Smart Speed](https://steamcommunity.com/sharedfiles/filedetails/?id=1504723424) | Dec&nbsp;3,&nbsp;2026 | — | 1.7.5028 rev893 | 0.54 |
 | [Toggleable Overlays](https://steamcommunity.com/sharedfiles/filedetails/?id=3261316725) | — | — | — | — |
 | [Trait Rarity Colors](https://steamcommunity.com/sharedfiles/filedetails/?id=1751884355) | Dec&nbsp;3,&nbsp;2026 | — | 1.7.5028 rev893 | 0.54 |
@@ -42,7 +38,10 @@ Dates show the latest documented test for the listed result. A dash means the de
 
 | Mod | Status | Tested | Mod version |
 | --- | --- | --- | --- |
+| [Level Up!](https://steamcommunity.com/sharedfiles/filedetails/?id=1701592470) | Partial | Dec&nbsp;3,&nbsp;2026 | — |
 | [&#91;LFS&#93; UI Rethemed - Work](https://steamcommunity.com/sharedfiles/filedetails/?id=3835296643) | Partial | Nov&nbsp;17,&nbsp;2026 | — |
+| [Misc. Training](https://steamcommunity.com/sharedfiles/filedetails/?id=717575199) | Partial | Dec&nbsp;3,&nbsp;2026 | — |
+| [Readable Numbers](https://steamcommunity.com/sharedfiles/filedetails/?id=3762441264) | Partial | Dec&nbsp;3,&nbsp;2026 | — |
 | [&#91;RH2&#93; Faction: V.O.I.D.](https://steamcommunity.com/sharedfiles/filedetails/?id=2883208829) | Partial | Nov&nbsp;17,&nbsp;2026 | — |
 | [A RimWorld of Magic (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3823345404) | Partial | Nov&nbsp;16,&nbsp;2026 | — |
 | [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) | Partial | Nov&nbsp;18,&nbsp;2026 | — |
@@ -60,6 +59,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Ratkin clothes维多利亚的港湾](https://steamcommunity.com/sharedfiles/filedetails/?id=3414843012) | Partial | Nov&nbsp;28,&nbsp;2026 | — |
 | [Ratkin Knights+](https://steamcommunity.com/sharedfiles/filedetails/?id=3394862242) | Partial | Nov&nbsp;28,&nbsp;2026 | — |
 | [Raven Race - Embers in Shadow](https://steamcommunity.com/sharedfiles/filedetails/?id=3781005562) | Partial | Nov&nbsp;17,&nbsp;2026 | — |
+| [Show Hair Under Stuff](https://steamcommunity.com/sharedfiles/filedetails/?id=3255379190) | Partial | Dec&nbsp;3,&nbsp;2026 | — |
 | [Tech Advancing](https://steamcommunity.com/sharedfiles/filedetails/?id=735268789) | Partial | Nov&nbsp;19,&nbsp;2026 | — |
 | [Vanilla Fishing Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1914064942) | Partial | Dec&nbsp;3,&nbsp;2026 | — |
 | [Vanilla Hair Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1888705256) | Partial | Dec&nbsp;3,&nbsp;2026 | — |
