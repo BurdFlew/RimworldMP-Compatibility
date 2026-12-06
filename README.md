@@ -74,6 +74,9 @@ Each add-on's DLLs land in its `Assemblies/` folder.
 Install an add-on on the host and on every player's game, loaded after the mod it supports and
 Rimworld Multiplayer.
 
+- [MANA Odyssey Multiplayer](mods/ManaOdysseyMultiplayer) covers selected spell actions tested on MANA ODYSSEY 1.0.4 and Workshop Multiplayer 0.54.
+- [Perspective Shift - Multiplayer](mods/PerspectiveShiftMultiplayer) lets players inhabit their own pawns in the same session.
+
 ### Additional checks for Multiplayer 0.54
 
 These checks used Multiplayer 0.54 development builds. The Fishing and Hair examples are available as source and require a host build that supports the APIs they use.

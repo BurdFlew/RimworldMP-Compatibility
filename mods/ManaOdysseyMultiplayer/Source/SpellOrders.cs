@@ -1,0 +1,203 @@
+using System.Reflection;
+using HarmonyLib;
+using RimworldMultiplayer.Api;
+using Verse;
+
+namespace ManaOdysseyMultiplayer;
+
+[StaticConstructorOnStartup]
+internal static class SpellOrders
+{
+    private const string Package = "jellycreative.amanaodyssey";
+    private const string PatchId = "rimworldmultiplayer.manaodyssey";
+    private static readonly HashSet<Guid> SupportedAssemblies = new()
+    {
+        new("aba3c2e4-bbf7-42d9-9516-79d2a61c2266"), // 1.0.3
+        new("7a80e629-2800-41c1-8bc4-8298ee9d06bb"), // 1.0.4
+    };
+    private static readonly Bindings? Native;
+    private static readonly string? ActionId;
+    [ThreadStatic]
+    private static bool applyingOrder;
+
+    static SpellOrders()
+    {
+        if (!Multiplayer.Available ||
+            !Multiplayer.Supports(nameof(Multiplayer.RegisterAction)) ||
+            !Multiplayer.Supports(nameof(Multiplayer.ControlRefusal)))
+            return;
+
+        var assembly = LoadedModManager.RunningModsListForReading
+            .Where(mod => string.Equals(mod.PackageIdPlayerFacing, Package, StringComparison.OrdinalIgnoreCase))
+            .SelectMany(mod => mod.assemblies.loadedAssemblies)
+            .FirstOrDefault(candidate => SupportedAssemblies.Contains(candidate.ManifestModule.ModuleVersionId));
+        if (assembly == null) return;
+
+        Native = Bindings.From(assembly);
+        if (Native == null) return;
+
+        ActionId = Multiplayer.RegisterAction(typeof(SpellOrders), nameof(CastSpell),
+            policy: ActionPolicy.CancelNullArguments);
+        if (string.IsNullOrEmpty(ActionId)) return;
+
+        var harmony = new Harmony(PatchId);
+        harmony.Patch(Native.Order,
+            prefix: new HarmonyMethod(typeof(SpellOrders), nameof(SendPlayerOrder)));
+        HeldSpells.Install(assembly, harmony, Native.SpellType, Native.ContextFor, Native.CanAim);
+        ForgeDeletion.Install(assembly, harmony);
+    }
+
+    internal static bool IsLearned(Pawn caster, Def spell) => Native?.IsLearned(caster, spell) == true;
+    internal static bool Knows(Pawn caster, Def spell) => Native?.Knows(caster, spell) == true;
+
+    private static bool SendPlayerOrder(object __0, LocalTargetInfo __1, LocalTargetInfo __2)
+    {
+        if (!Multiplayer.InSession || applyingOrder || Native is not { } native ||
+            !__1.IsValid ||
+            native.ContextCaster.GetValue(__0) is not Pawn { Map: { } map } caster ||
+            native.ContextSpell.GetValue(__0) is not Def spell ||
+            native.AimMode(spell) == null || !native.Knows(caster, spell))
+            return true;
+
+        if (Multiplayer.CanControl(Multiplayer.LocalPlayer, caster))
+        {
+            var start = __1.Cell;
+            var end = __2.IsValid ? __2.Cell : new IntVec3(-1, 0, -1);
+            // The target may be an enemy or a neutral object. Only the caster
+            // is a controlled Thing argument. The host resolves the target ID
+            // on the original map and applies the spell's native aim rules.
+            Multiplayer.RequestAction(ActionId!, 1, new object?[]
+            {
+                caster, map, spell.defName, __1.Thing?.thingIDNumber ?? 0, start.x, start.z, end.x, end.z,
+            });
+        }
+        // Only the host creates the job and its matching native spell request.
+        return false;
+    }
+
+    private static bool CastSpell(Pawn caster, Map map, string spellName, int targetId, int x, int z, int endX, int endZ)
+    {
+        if (Native is not { } native || !Multiplayer.IsHost || !caster.Spawned || caster.Map != map ||
+            !Multiplayer.CanControl(Multiplayer.CurrentPlayer, caster) || spellName.Length > 128)
+            return false;
+
+        if (GenDefDatabase.GetDefSilentFail(native.SpellType, spellName, false) is not Def spell ||
+            native.AimMode(spell) is not string aim || !native.Knows(caster, spell) ||
+            native.CanCast.Invoke(null, new object?[] { caster, spell, null }) is not true ||
+            native.ContextFor.Invoke(null, new object[] { caster, spell }) is not { } context)
+            return false;
+
+        var start = new IntVec3(x, 0, z);
+        var end = new IntVec3(endX, 0, endZ);
+        if (aim != "Line" && (endX != -1 || endZ != -1))
+            return false;
+
+        var target = aim switch
+        {
+            "Self" when targetId == caster.thingIDNumber => new LocalTargetInfo(caster),
+            "Thing" when targetId > 0 => ResolveThing(map, targetId),
+            "Point" or "Direction" or "Line" when targetId == 0 && start.InBounds(map) => new LocalTargetInfo(start),
+            _ => LocalTargetInfo.Invalid,
+        };
+        if (!target.IsValid || (aim != "Self" && native.CanAim.Invoke(null, new[] { context, (object)target }) is not true))
+            return false;
+
+        var endTarget = LocalTargetInfo.Invalid;
+        if (aim == "Line")
+        {
+            if (!end.InBounds(map) ||
+                native.LineFits.Invoke(null, new[] { context, (object)start, new LocalTargetInfo(end) }) is not true)
+                return false;
+            endTarget = new LocalTargetInfo((IntVec3)native.ClampLine.Invoke(null, new[] { context, (object)start, end })!);
+        }
+        applyingOrder = true;
+        try
+        {
+            native.Order.Invoke(null, new[] { context, (object)target, endTarget });
+        }
+        finally
+        {
+            applyingOrder = false;
+        }
+        return true;
+    }
+
+    internal static LocalTargetInfo ResolveThing(Map map, int id)
+    {
+        var thing = map.listerThings.AllThings.FirstOrDefault(candidate => candidate.thingIDNumber == id);
+        return thing is { Spawned: true, Destroyed: false } && thing.Map == map
+            ? new LocalTargetInfo(thing)
+            : LocalTargetInfo.Invalid;
+    }
+
+    private sealed record Bindings(Type SpellType, Type CoreType, FieldInfo ContextCaster, FieldInfo ContextSpell,
+        FieldInfo Cast, FieldInfo Aim, MethodInfo LevelOf, MethodInfo CanCast, MethodInfo ContextFor,
+        MethodInfo CanAim, MethodInfo LineFits, MethodInfo ClampLine, MethodInfo Order,
+        PropertyInfo Forge, MethodInfo RecipeOf, FieldInfo RecipeOwner)
+    {
+        internal string? AimMode(Def spell) =>
+            spell.GetType() == SpellType && Cast.GetValue(spell) is { } cast
+                ? Aim.GetValue(cast)?.ToString()
+                : null;
+
+        internal bool IsLearned(Pawn caster, Def spell) =>
+            caster.AllComps.FirstOrDefault(CoreType.IsInstanceOfType) is { } core &&
+            LevelOf.Invoke(core, new object[] { spell }) is int level && level > 0;
+
+        internal bool Knows(Pawn caster, Def spell)
+        {
+            if (!IsLearned(caster, spell)) return false;
+            if (!spell.defName.StartsWith("MO_Forged_", StringComparison.Ordinal))
+                return true;
+            return Forge.GetValue(null) is { } forge &&
+                RecipeOf.Invoke(forge, new object[] { spell }) is { } recipe &&
+                ReferenceEquals(RecipeOwner.GetValue(recipe), caster);
+        }
+
+        internal static Bindings? From(Assembly assembly)
+        {
+            var spell = assembly.GetType("ManaOdyssey.SpellDef");
+            var core = assembly.GetType("ManaOdyssey.Core.CompManaCore");
+            var context = assembly.GetType("ManaOdyssey.SpellContext");
+            var aiming = assembly.GetType("ManaOdyssey.ManaAim");
+            var utility = assembly.GetType("ManaOdyssey.ManaCastUtility");
+            var forge = assembly.GetType("ManaOdyssey.Forge.GameComponent_Spellforge");
+            var recipe = assembly.GetType("ManaOdyssey.Forge.SpellRecipe");
+            if (spell == null || core == null || context == null || aiming == null || utility == null ||
+                forge == null || recipe == null)
+                return null;
+
+            var contextCaster = AccessTools.DeclaredField(context, "caster");
+            var contextSpell = AccessTools.DeclaredField(context, "spell");
+            var cast = AccessTools.DeclaredField(spell, "cast");
+            var aim = cast == null ? null : AccessTools.DeclaredField(cast.FieldType, "aim");
+            var level = AccessTools.DeclaredMethod(core, "LevelOf", new[] { spell });
+            var canCast = AccessTools.DeclaredMethod(utility, "CanCast",
+                new[] { typeof(Pawn), spell, typeof(string).MakeByRefType() });
+            var contextFor = AccessTools.DeclaredMethod(utility, "ContextFor", new[] { typeof(Pawn), spell });
+            var canAim = AccessTools.DeclaredMethod(aiming, "CanAim", new[] { context, typeof(LocalTargetInfo) });
+            var lineFits = AccessTools.DeclaredMethod(aiming, "LineFits", new[] { context, typeof(IntVec3), typeof(LocalTargetInfo) });
+            var clampLine = AccessTools.DeclaredMethod(aiming, "ClampLine", new[] { context, typeof(IntVec3), typeof(IntVec3) });
+            var order = AccessTools.DeclaredMethod(aiming, "Order",
+                new[] { context, typeof(LocalTargetInfo), typeof(LocalTargetInfo) });
+            var forgeGet = AccessTools.DeclaredProperty(forge, "Get");
+            var recipeOf = AccessTools.DeclaredMethod(forge, "RecipeOf", new[] { spell });
+            var recipeOwner = AccessTools.DeclaredField(recipe, "owner");
+            if (contextCaster?.FieldType != typeof(Pawn) || contextSpell?.FieldType != spell ||
+                cast == null || aim == null || level is not { IsStatic: false } || level.ReturnType != typeof(int) ||
+                canCast is not { IsStatic: true } || canCast.ReturnType != typeof(bool) ||
+                contextFor is not { IsStatic: true } || contextFor.ReturnType != context ||
+                canAim is not { IsStatic: true } || canAim.ReturnType != typeof(bool) ||
+                lineFits is not { IsStatic: true } || lineFits.ReturnType != typeof(bool) ||
+                clampLine is not { IsStatic: true } || clampLine.ReturnType != typeof(IntVec3) ||
+                order is not { IsStatic: true } || order.ReturnType != typeof(void) ||
+                forgeGet?.GetMethod is not { IsStatic: true } || forgeGet.PropertyType != forge ||
+                recipeOf is not { IsStatic: false } || recipeOf.ReturnType != recipe ||
+                recipeOwner?.FieldType != typeof(Pawn))
+                return null;
+
+            return new(spell, core, contextCaster, contextSpell, cast, aim, level, canCast, contextFor,
+                canAim, lineFits, clampLine, order, forgeGet, recipeOf, recipeOwner);
+        }
+    }
+}

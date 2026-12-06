@@ -1,11 +1,11 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,673 mods. Updated December 6, 2026.
+2,674 mods. Updated December 6, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
 | [Works in testing](#works-in-testing) | 113 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 22 | Some features work and others have known issues or still need testing. |
+| [Partial](#mods-with-known-issues) | 23 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 5 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,531 | Ran cleanly in repeated community multiplayer sessions. |
@@ -146,6 +146,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Follow Cam](https://steamcommunity.com/sharedfiles/filedetails/?id=3724388977) | Partial | Nov&nbsp;16,&nbsp;2026 | — |
 | [Hegemony - Faction Territories and Vassalage 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3825320105) | Partial | Nov&nbsp;17,&nbsp;2026 | — |
 | [Loading Progress](https://steamcommunity.com/sharedfiles/filedetails/?id=3535481557) | Partial | Dec&nbsp;3,&nbsp;2026 | — |
+| [MANA ODYSSEY](https://steamcommunity.com/sharedfiles/filedetails/?id=3846855664) | Partial | Dec&nbsp;6,&nbsp;2026 | 1.0.4 |
 | [ModularWeapons 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3497834944) | Partial | Nov&nbsp;17,&nbsp;2026 | — |
 | [Pawn Rules (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3024243615) | Partial | Nov&nbsp;17,&nbsp;2026 | — |
 | [Pick Up And Haul](https://steamcommunity.com/sharedfiles/filedetails/?id=1279012058) | Partial | Dec&nbsp;5,&nbsp;2026 | — |
