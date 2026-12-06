@@ -1,10 +1,10 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,671 mods. Updated December 5, 2026.
+2,673 mods. Updated December 6, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
-| [Works in testing](#works-in-testing) | 111 | The tested multiplayer features worked. |
+| [Works in testing](#works-in-testing) | 113 | The tested multiplayer features worked. |
 | [Partial](#mods-with-known-issues) | 22 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 5 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
@@ -55,6 +55,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Melee Animation](https://steamcommunity.com/sharedfiles/filedetails/?id=2944488802) | 1.7.5026 | 0.54 |  |
 | [Misc. Training](https://steamcommunity.com/sharedfiles/filedetails/?id=717575199) | 1.7.5028 | 0.54 | A joined player’s pawn practiced at the shooting target in view of both players. |
 | [MoeLotl Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3292351432) | 1.7.5026 | 0.54 |  |
+| [&#91;Ling&#93; Move Steam Geyser](https://steamcommunity.com/sharedfiles/filedetails/?id=1547361568) | 1.7.5028 | 0.54 | A joined player claimed and reinstalled a neutral geyser and kept ownership after rejoining. |
 | [Nice Bill Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3520130671) | 1.7.5028 rev893 | 0.54 | Host and guest changed only the selected bill count, and the counts survived rejoin. |
 | [Nice Health Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3328729902) | 1.7.5028 rev893 | 0.54 | Host and guest changed the selected pawn’s medical care setting, and it survived rejoin. |
 | [Nice Inventory Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3609897594) | 1.7.5028 rev893 | 0.54 | Host and guest equipped their original inventory knives, and both swaps survived rejoin. |
@@ -127,6 +128,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Visceral Anatomy - Gore &#38; Regeneration](https://steamcommunity.com/sharedfiles/filedetails/?id=3826188628) | 1.7.5026 | 0.54 |  |
 | [Visible Raid Points](https://steamcommunity.com/sharedfiles/filedetails/?id=2562730174) | 1.7.5028 rev893 | 0.54 | The two original raid letters showed the correct raid points to their respective recipients after rejoin. |
 | [What's That Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2258431182) | 1.7.5028 rev893 | 0.54 | Inspect showed the correct source for the tested modded and stock objects. |
+| [Wooden Cart (小推车：运输与效率)](https://steamcommunity.com/sharedfiles/filedetails/?id=3821164503) | 1.7.5028 | 0.54 | A joined player used all five cart buttons and both right-click orders with developer mode enabled on the host. |
 
 ## Mods with known issues
 
@@ -141,7 +143,7 @@ A passing result covers the features tested. See [the latest checks](README.md#a
 | [Dub's Paint Shop](https://steamcommunity.com/sharedfiles/filedetails/?id=1579516669) | Partial | Only paint-grid syncing is covered; painting actions are not yet covered. |
 | [Follow Cam](https://steamcommunity.com/sharedfiles/filedetails/?id=3724388977) | Partial | Full feature coverage is not tested. |
 | [Hegemony - Faction Territories and Vassalage 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3825320105) | Partial | Vassal setup, diplomacy, wars, economy, caravans and deliveries are not covered. |
-| [Loading Progress](https://steamcommunity.com/sharedfiles/filedetails/?id=3535481557) | Partial | The progress overlay displays during cold startup. Joined players reach the game, but the overlay does not display their save-loading stages. |
+| [Loading Progress](https://steamcommunity.com/sharedfiles/filedetails/?id=3535481557) | Partial | On RimWorld 1.7.5028 rev893 and Multiplayer 0.54, the overlay displays during cold startup. Joined players reach the game, but the overlay does not display their save-loading stages. |
 | [ModularWeapons 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3497834944) | Partial | Full feature coverage is not tested. |
 | [Pawn Rules (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3024243615) | Partial | Restrictions, defaults, rename, delete and import are not covered. |
 | [Pick Up And Haul](https://steamcommunity.com/sharedfiles/filedetails/?id=1279012058) | Partial | Only part of this mod has been tested and confirmed working so far. |
